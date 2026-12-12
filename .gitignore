@@ -19,3 +19,6 @@ stl-hackathon-2026-grid-starter/
 *.parquet
 *.sqlite
 *.duckdb
+
+# Generated bundle for npm run backtest:recs
+scripts/.backtest-recs.bundle.mjs

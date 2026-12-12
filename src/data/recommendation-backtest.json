@@ -1,0 +1,317 @@
+{
+  "generatedAt": "2026-12-12T14:06:20.361Z",
+  "method": [
+    "For each verified-Fearless series with a profiled team, the profile is rebuilt with a cutoff at the first game's start, so nothing from that series or later is visible.",
+    "Each recorded pick by a profiled team (all five players matching the roster mapping) is replayed in order, with the real draft so far and the series' earlier picks Fearless-locked.",
+    "A hit means the real pick is in the recommender's top-1 or top-3. The real opponent is not profiled, so the recommender sees an opponent with no recorded pools; synergy, counter tags and Fearless denial against the opponent's pool are not exercised.",
+    "Baseline 'most played' ranks the player pools of the open roles by games played. Random is the exact expected rate over legal catalog champions for an open role."
+  ],
+  "cohort": {
+    "seriesWithProfiledTeam": 156,
+    "seriesWithDraftRecord": 156,
+    "teamGamesEvaluated": 224,
+    "skipped": {
+      "gamesWithoutDraft": 3,
+      "gamesUnknownChampion": 64,
+      "gamesLineupMismatch": 159,
+      "gamesSideMismatch": 19
+    }
+  },
+  "allDecisions": {
+    "recommender": {
+      "decisions": 1120,
+      "top1": {
+        "hits": 117,
+        "hitRatePct": 10.45,
+        "ci95Pct": [
+          8.79,
+          12.37
+        ]
+      },
+      "top3": {
+        "hits": 284,
+        "hitRatePct": 25.36,
+        "ci95Pct": [
+          22.9,
+          27.99
+        ]
+      }
+    },
+    "mostPlayedBaseline": {
+      "decisions": 1120,
+      "top1": {
+        "hits": 122,
+        "hitRatePct": 10.89,
+        "ci95Pct": [
+          9.2,
+          12.85
+        ]
+      },
+      "top3": {
+        "hits": 296,
+        "hitRatePct": 26.43,
+        "ci95Pct": [
+          23.93,
+          29.09
+        ]
+      }
+    },
+    "randomBaseline": {
+      "top1ExpectedPct": 1.95,
+      "top3ExpectedPct": 5.84
+    }
+  },
+  "realPickWasInRecordedPool": {
+    "recommender": {
+      "decisions": 852,
+      "top1": {
+        "hits": 117,
+        "hitRatePct": 13.73,
+        "ci95Pct": [
+          11.58,
+          16.21
+        ]
+      },
+      "top3": {
+        "hits": 280,
+        "hitRatePct": 32.86,
+        "ci95Pct": [
+          29.79,
+          36.09
+        ]
+      }
+    },
+    "mostPlayedBaseline": {
+      "decisions": 852,
+      "top1": {
+        "hits": 122,
+        "hitRatePct": 14.32,
+        "ci95Pct": [
+          12.13,
+          16.83
+        ]
+      },
+      "top3": {
+        "hits": 296,
+        "hitRatePct": 34.74,
+        "ci95Pct": [
+          31.62,
+          38
+        ]
+      }
+    },
+    "randomBaseline": {
+      "top1ExpectedPct": 1.9,
+      "top3ExpectedPct": 5.69
+    },
+    "note": "Decisions where the real pick was one of the recorded champions of a player with an open role."
+  },
+  "perTeam": {
+    "T1": {
+      "recommender": {
+        "decisions": 390,
+        "top1": {
+          "hits": 44,
+          "hitRatePct": 11.28,
+          "ci95Pct": [
+            8.51,
+            14.81
+          ]
+        },
+        "top3": {
+          "hits": 93,
+          "hitRatePct": 23.85,
+          "ci95Pct": [
+            19.88,
+            28.32
+          ]
+        }
+      },
+      "mostPlayedBaseline": {
+        "decisions": 390,
+        "top1": {
+          "hits": 47,
+          "hitRatePct": 12.05,
+          "ci95Pct": [
+            9.18,
+            15.66
+          ]
+        },
+        "top3": {
+          "hits": 106,
+          "hitRatePct": 27.18,
+          "ci95Pct": [
+            23,
+            31.8
+          ]
+        }
+      }
+    },
+    "GEN": {
+      "recommender": {
+        "decisions": 500,
+        "top1": {
+          "hits": 56,
+          "hitRatePct": 11.2,
+          "ci95Pct": [
+            8.73,
+            14.27
+          ]
+        },
+        "top3": {
+          "hits": 150,
+          "hitRatePct": 30,
+          "ci95Pct": [
+            26.15,
+            34.16
+          ]
+        }
+      },
+      "mostPlayedBaseline": {
+        "decisions": 500,
+        "top1": {
+          "hits": 62,
+          "hitRatePct": 12.4,
+          "ci95Pct": [
+            9.79,
+            15.58
+          ]
+        },
+        "top3": {
+          "hits": 143,
+          "hitRatePct": 28.6,
+          "ci95Pct": [
+            24.81,
+            32.71
+          ]
+        }
+      }
+    },
+    "G2": {
+      "recommender": {
+        "decisions": 175,
+        "top1": {
+          "hits": 16,
+          "hitRatePct": 9.14,
+          "ci95Pct": [
+            5.71,
+            14.33
+          ]
+        },
+        "top3": {
+          "hits": 31,
+          "hitRatePct": 17.71,
+          "ci95Pct": [
+            12.77,
+            24.05
+          ]
+        }
+      },
+      "mostPlayedBaseline": {
+        "decisions": 175,
+        "top1": {
+          "hits": 11,
+          "hitRatePct": 6.29,
+          "ci95Pct": [
+            3.55,
+            10.9
+          ]
+        },
+        "top3": {
+          "hits": 37,
+          "hitRatePct": 21.14,
+          "ci95Pct": [
+            15.75,
+            27.78
+          ]
+        }
+      }
+    },
+    "FLY": {
+      "recommender": {
+        "decisions": 30,
+        "top1": {
+          "hits": 0,
+          "hitRatePct": 0,
+          "ci95Pct": [
+            0,
+            11.35
+          ]
+        },
+        "top3": {
+          "hits": 6,
+          "hitRatePct": 20,
+          "ci95Pct": [
+            9.5,
+            37.31
+          ]
+        }
+      },
+      "mostPlayedBaseline": {
+        "decisions": 30,
+        "top1": {
+          "hits": 1,
+          "hitRatePct": 3.33,
+          "ci95Pct": [
+            0.59,
+            16.67
+          ]
+        },
+        "top3": {
+          "hits": 6,
+          "hitRatePct": 20,
+          "ci95Pct": [
+            9.5,
+            37.31
+          ]
+        }
+      }
+    },
+    "TL": {
+      "recommender": {
+        "decisions": 25,
+        "top1": {
+          "hits": 1,
+          "hitRatePct": 4,
+          "ci95Pct": [
+            0.71,
+            19.54
+          ]
+        },
+        "top3": {
+          "hits": 4,
+          "hitRatePct": 16,
+          "ci95Pct": [
+            6.4,
+            34.65
+          ]
+        }
+      },
+      "mostPlayedBaseline": {
+        "decisions": 25,
+        "top1": {
+          "hits": 1,
+          "hitRatePct": 4,
+          "ci95Pct": [
+            0.71,
+            19.54
+          ]
+        },
+        "top3": {
+          "hits": 4,
+          "hitRatePct": 16,
+          "ci95Pct": [
+            6.4,
+            34.65
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Recommendations are checked against what teams actually picked, which is not the same as what was best.",
+    "Wilson intervals treat decisions as independent; picks within one draft are correlated, so the intervals are optimistic.",
+    "Only six teams have profiles, so the sample is limited to their Fearless series.",
+    "Profiles use players' whole recorded history, including games for earlier teams."
+  ]
+}

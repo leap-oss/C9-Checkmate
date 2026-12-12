@@ -25,7 +25,7 @@ All measured values use one cutoff, 2026-09-27T22:30:11.955Z, immediately before
 - Picks are assigned to roles by searching every assignment for the highest total fit: a champion the role's player has recorded games on scores 100 plus its comfort index, the catalog primary role 60, a listed flex role 40, anything else 0.
 - A pick is only recommended if the resulting lineup leaves every Cloud9 pick in a role with non-zero fit. The score starts at the player's comfort index (45 when the player has no recorded games on the champion), plus 6 for the player's two highest-comfort champions, up to 8 for shared synergy tags, up to 8 for counter tags, and a Fearless denial bonus of `10 + 0.4 * drop` when the pick is also an opponent's best remaining champion (4 if the Cloud9 player has no recorded games on it).
 - Ban recommendations rank the opponent's available pool champions for their open roles by `0.85 * comfort`, plus 12 for the two highest-comfort champions and `0.75 * drop` when the ban removes a best remaining champion with a drop of at least 14.
-- The simulated opponent uses the same pools plus its measured tendencies (first-phase bans, Blue first picks, pairs, last-pick role). None of these weights are fitted; the ranking has not been backtested.
+- The simulated opponent uses the same pools plus its measured tendencies (first-phase bans, Blue first picks, pairs, last-pick role). None of these weights are fitted. The ranking is evaluated in [Recommender backtest](#recommender-backtest).
 
 ## Draft estimate
 
@@ -48,6 +48,26 @@ Each observed baseline is scored on the same 11,988 decisions. The intervals are
 | Highest smoothed historical win rate | 11.13% (1,334/11,988; 10.58–11.70%) | 29.40% (3,524/11,988; 28.59–30.22%) |
 
 The win-rate baseline ranks champions by `(wins + 1) / (games + 2)` using only the player's prior picks. The random baseline samples uniformly in expectation from champion IDs seen in earlier games, after removing champions already picked in the current series. That pool is not a patch-specific legal champion pool.
+
+## Recommender backtest
+
+`npm run backtest:recs` (`scripts/backtest-recommendations.ts`) replays recorded picks of the profiled teams against the pick recommender.
+
+- **Cohort.** The verified-Fearless series from the baseline cohort that include one of the six profiled teams (156 series). A team-game counts only if all five players match the roster mapping, which leaves 224 team-games and 1,120 pick decisions. Games are skipped for a missing draft record (3), a champion outside the catalog (64), a different lineup (159) or an unexpected draft order (19).
+- **No lookahead.** For each series the profile is rebuilt with the cutoff at that series' first game, using the same game filter as the case study.
+- **Replay.** Each recorded pick is scored with the real draft so far and the series' earlier picks Fearless-locked. A hit is the real pick being in the recommender's top 1 or top 3.
+- **Opponent.** The real opponent is usually not profiled, so the recommender sees an opponent with no recorded pools. This tests the team's own pool, role safety, synergy and counter tags, but not Fearless denial against the opponent.
+- **Baselines.** "Most played" ranks the open-role players' recorded champions by games played. "Random" is the exact expected rate over legal catalog champions for an open role.
+
+| Method | Top-1 | Top-3 |
+|---|---:|---:|
+| Recommender | 10.45% (8.79-12.37) | 25.36% (22.90-27.99) |
+| Most-played champion of an open role | 10.89% (9.20-12.85) | 26.43% (23.93-29.09) |
+| Random legal champion | 1.95% expected | 5.84% expected |
+
+When the real pick was one of the recorded champions of a player with an open role (852 decisions), hit rates are 13.73% / 32.86% for the recommender and 14.32% / 34.74% for the baseline. Per-team results are in `src/data/recommendation-backtest.json`.
+
+**Reading.** The recommender is far better than chance but does not beat simply suggesting each player's most-played champion. Its value is role-safe lineups, Fearless denial and showing the evidence behind a suggestion, not predicting what teams pick. Real picks are also not necessarily the best picks. Cloud9 contributes no decisions (its LCS 2026 series have no verified Fearless rule source and its 2025 lineup differs), and T1, Gen.G and G2 supply 95% of them. Wilson intervals treat decisions as independent although picks within a draft are correlated.
 
 ## Limitations
 

@@ -32,7 +32,7 @@ interface PlayerAggregate {
   gamesOnUncataloguedChampions: number;
   champions: ChampionCount[];
 }
-interface TeamAggregate {
+export interface TeamAggregate {
   games: number;
   blue: { games: number; wins: number };
   red: { games: number; wins: number };
@@ -44,7 +44,7 @@ interface TeamAggregate {
   pairs: Array<{ champions: string[]; games: number; wins: number }>;
   players: Record<string, PlayerAggregate>;
 }
-type TeamConfig = (typeof rosterConfig.teams)[number];
+export type TeamConfig = (typeof rosterConfig.teams)[number];
 
 const TEAM_AGGREGATES = aggregates.teams as unknown as Record<string, TeamAggregate>;
 
@@ -90,8 +90,11 @@ function topRoles(counts: Record<string, number>, limit: number): Role[] {
     .map((entry) => entry.role);
 }
 
-function buildProfile(config: TeamConfig): ProTeamProfile {
-  const aggregate = TEAM_AGGREGATES[config.id];
+/** Builds a profile from a roster config and a (possibly earlier-cutoff) aggregate. */
+export function buildProfile(
+  config: TeamConfig,
+  aggregate: TeamAggregate = TEAM_AGGREGATES[config.id]
+): ProTeamProfile {
   const roster = Object.fromEntries(
     ROLES.map((role) => {
       const player = config.roster[role];
@@ -153,7 +156,9 @@ const [c9Config, ...opponentConfigs] = rosterConfig.teams;
 
 export const CLOUD9_PROFILE: ProTeamProfile = buildProfile(c9Config);
 
-export const OPPONENT_PRO_TEAMS: ProTeamProfile[] = opponentConfigs.map(buildProfile);
+export const TEAM_CONFIGS: TeamConfig[] = rosterConfig.teams;
+
+export const OPPONENT_PRO_TEAMS: ProTeamProfile[] = opponentConfigs.map((config) => buildProfile(config));
 
 export const ALL_PRO_TEAMS: Record<string, ProTeamProfile> = Object.fromEntries(
   [CLOUD9_PROFILE, ...OPPONENT_PRO_TEAMS].map((team) => [team.id, team])

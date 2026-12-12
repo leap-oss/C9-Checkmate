@@ -20,7 +20,8 @@ Built for the Cloud9 x JetBrains "Sky's The Limit" hackathon, League of Legends 
 |---|---|
 | Champion pools, side records, ban and pick tendencies | Counted from GRID match data up to a fixed cutoff |
 | Comfort index | Formula over games played and win rate; ranks a player's own champions, not a probability |
-| Recommendations and draft estimate | Heuristic scores; not backtested, not a win probability |
+| Pick recommendations | Heuristic scores. Backtested on recorded drafts: about 5x better than chance, about equal to "most-played champion" (see below) |
+| Draft estimate | Heuristic score; not a win probability |
 | Early-game map scenario | Scripted illustration driven by assumed indexes |
 
 Formulas, thresholds and limitations are in [docs/methodology.md](./docs/methodology.md).
@@ -51,14 +52,15 @@ To regenerate the aggregates, place the hackathon data folder `stl-hackathon-202
 ```bash
 npm run profiles:grid    # team and player aggregates used by the app
 npm run backtest:grid    # pick-predictability baselines
+npm run backtest:recs    # recommender vs baselines on recorded drafts
 npm run seed:grid -- --as-of 2026-09-27T22:30:11.955Z --series 3000374
 ```
 
 Recorded replays and the recorded-draft viewer read the local data folder and are disabled on public deployments unless `GRID_PUBLIC_DATA_DEMO_APPROVED=true` is set. Open policy questions are tracked in [docs/open-questions.md](./docs/open-questions.md).
 
-## Pick-predictability baselines
+## Backtests
 
-How often can a player's next champion be guessed from their history alone? Across 11,988 pick decisions in 447 verified Fearless series (2025-01-15 to 2026-10-13):
+**Baselines.** How often can a player's next champion be guessed from their history alone? Across 11,988 pick decisions in 447 verified Fearless series (2025-01-15 to 2026-10-13):
 
 | Baseline | Top-1 | Top-3 |
 |---|---:|---:|
@@ -66,7 +68,15 @@ How often can a player's next champion be guessed from their history alone? Acro
 | Highest smoothed historical win rate | 11.13% (10.58-11.70) | 29.40% (28.59-30.22) |
 | Random from previously observed pool | 0.84% expected | 2.52% expected |
 
-These are baselines for context, not a test of this app's recommendations. Details in [docs/methodology.md](./docs/methodology.md).
+**Recommender.** `npm run backtest:recs` replays 1,120 recorded picks by T1, Gen.G, G2, FlyQuest and Team Liquid, with each profile cut off just before the series:
+
+| Method | Top-1 | Top-3 |
+|---|---:|---:|
+| CHECKMATE pick recommender | 10.45% (8.79-12.37) | 25.36% (22.90-27.99) |
+| Most-played champion of an open role | 10.89% (9.20-12.85) | 26.43% (23.93-29.09) |
+| Random legal champion | 1.95% expected | 5.84% expected |
+
+The recommender is about five times better than chance and statistically indistinguishable from the most-played baseline. Cloud9 is not in the sample (its LCS 2026 series lack a verified Fearless rule source). Method and limits: [docs/methodology.md](./docs/methodology.md).
 
 ## Technology
 
