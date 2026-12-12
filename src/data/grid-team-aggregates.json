@@ -1,0 +1,2710 @@
+{
+  "source": "GRID meta/games.csv, meta/rosters.csv and per-series draft actions",
+  "scope": "Aggregate counts only. No game rows, series rows, positions or event streams.",
+  "generatedAt": "2026-12-12T02:38:16.714Z",
+  "asOf": "2026-09-27T22:30:11.955Z",
+  "targetSeriesId": "3000374",
+  "coverage": {
+    "validGames": 1669,
+    "validSeries": 720,
+    "firstStartedAt": "2025-01-15T08:09:43.120Z",
+    "lastStartedAt": "2026-09-27T21:49:30.986Z"
+  },
+  "notes": [
+    "Player pools count every accepted game the player appeared in, including games for earlier teams.",
+    "Team side records, champion pairs and draft tendencies count only games played for the listed team.",
+    "Player pools list at most 12 champions by games played; champions outside the app catalog are counted in gamesOnUncataloguedChampions.",
+    "Roles for draft-order tendencies come from the current roster mapping, falling back to the champion's catalog primary role for former players."
+  ],
+  "teams": {
+    "340": {
+      "games": 113,
+      "blue": {
+        "games": 49,
+        "wins": 34
+      },
+      "red": {
+        "games": 64,
+        "wins": 41
+      },
+      "draftGames": 113,
+      "phase1Bans": [
+        {
+          "championId": "Yone",
+          "count": 38
+        },
+        {
+          "championId": "Varus",
+          "count": 32
+        },
+        {
+          "championId": "Vi",
+          "count": 22
+        },
+        {
+          "championId": "Pantheon",
+          "count": 21
+        },
+        {
+          "championId": "Gwen",
+          "count": 15
+        }
+      ],
+      "blueFirstPicks": [
+        {
+          "championId": "Varus",
+          "count": 6
+        },
+        {
+          "championId": "Azir",
+          "count": 4
+        },
+        {
+          "championId": "Taliyah",
+          "count": 4
+        },
+        {
+          "championId": "Bard",
+          "count": 3
+        },
+        {
+          "championId": "Karma",
+          "count": 3
+        }
+      ],
+      "lastPickRoles": {
+        "TOP": 18,
+        "JNG": 4,
+        "MID": 8,
+        "BOT": 12,
+        "SUP": 15
+      },
+      "firstRotationRoles": {
+        "TOP": 13,
+        "JNG": 49,
+        "MID": 45,
+        "BOT": 38,
+        "SUP": 29
+      },
+      "pairs": [
+        {
+          "champions": [
+            "Taliyah",
+            "XinZhao"
+          ],
+          "games": 6,
+          "wins": 5
+        },
+        {
+          "champions": [
+            "Varus",
+            "XinZhao"
+          ],
+          "games": 6,
+          "wins": 5
+        },
+        {
+          "champions": [
+            "Corki",
+            "KSante"
+          ],
+          "games": 5,
+          "wins": 4
+        },
+        {
+          "champions": [
+            "Ezreal",
+            "Karma"
+          ],
+          "games": 5,
+          "wins": 4
+        },
+        {
+          "champions": [
+            "Karma",
+            "Orianna"
+          ],
+          "games": 5,
+          "wins": 4
+        }
+      ],
+      "players": {
+        "20374": {
+          "games": 47,
+          "distinctChampions": 13,
+          "gamesOnUncataloguedChampions": 1,
+          "champions": [
+            {
+              "championId": "Karma",
+              "games": 7,
+              "wins": 5
+            },
+            {
+              "championId": "Bard",
+              "games": 6,
+              "wins": 3
+            },
+            {
+              "championId": "Lulu",
+              "games": 6,
+              "wins": 3
+            },
+            {
+              "championId": "Nautilus",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "Nami",
+              "games": 4,
+              "wins": 2
+            },
+            {
+              "championId": "Neeko",
+              "games": 4,
+              "wins": 1
+            },
+            {
+              "championId": "Alistar",
+              "games": 4,
+              "wins": 0
+            },
+            {
+              "championId": "Milio",
+              "games": 3,
+              "wins": 2
+            },
+            {
+              "championId": "Seraphine",
+              "games": 3,
+              "wins": 1
+            },
+            {
+              "championId": "Renata",
+              "games": 2,
+              "wins": 0
+            },
+            {
+              "championId": "Rell",
+              "games": 1,
+              "wins": 1
+            },
+            {
+              "championId": "Thresh",
+              "games": 1,
+              "wins": 1
+            }
+          ]
+        },
+        "23645": {
+          "games": 66,
+          "distinctChampions": 19,
+          "gamesOnUncataloguedChampions": 1,
+          "champions": [
+            {
+              "championId": "Wukong",
+              "games": 7,
+              "wins": 5
+            },
+            {
+              "championId": "Ambessa",
+              "games": 7,
+              "wins": 4
+            },
+            {
+              "championId": "XinZhao",
+              "games": 6,
+              "wins": 1
+            },
+            {
+              "championId": "Volibear",
+              "games": 5,
+              "wins": 5
+            },
+            {
+              "championId": "Pantheon",
+              "games": 5,
+              "wins": 3
+            },
+            {
+              "championId": "Trundle",
+              "games": 5,
+              "wins": 2
+            },
+            {
+              "championId": "JarvanIV",
+              "games": 5,
+              "wins": 1
+            },
+            {
+              "championId": "Shen",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "Nocturne",
+              "games": 4,
+              "wins": 2
+            },
+            {
+              "championId": "Shyvana",
+              "games": 3,
+              "wins": 3
+            },
+            {
+              "championId": "DrMundo",
+              "games": 3,
+              "wins": 1
+            },
+            {
+              "championId": "Skarner",
+              "games": 2,
+              "wins": 2
+            }
+          ]
+        },
+        "24908": {
+          "games": 113,
+          "distinctChampions": 21,
+          "gamesOnUncataloguedChampions": 1,
+          "champions": [
+            {
+              "championId": "Taliyah",
+              "games": 14,
+              "wins": 10
+            },
+            {
+              "championId": "Viktor",
+              "games": 13,
+              "wins": 7
+            },
+            {
+              "championId": "Azir",
+              "games": 11,
+              "wins": 8
+            },
+            {
+              "championId": "Cassiopeia",
+              "games": 10,
+              "wins": 8
+            },
+            {
+              "championId": "Annie",
+              "games": 10,
+              "wins": 7
+            },
+            {
+              "championId": "Orianna",
+              "games": 10,
+              "wins": 7
+            },
+            {
+              "championId": "Ryze",
+              "games": 9,
+              "wins": 5
+            },
+            {
+              "championId": "Hwei",
+              "games": 8,
+              "wins": 6
+            },
+            {
+              "championId": "Yone",
+              "games": 5,
+              "wins": 4
+            },
+            {
+              "championId": "Sylas",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "Syndra",
+              "games": 4,
+              "wins": 2
+            },
+            {
+              "championId": "Aurora",
+              "games": 3,
+              "wins": 2
+            }
+          ]
+        },
+        "26927": {
+          "games": 113,
+          "distinctChampions": 19,
+          "gamesOnUncataloguedChampions": 2,
+          "champions": [
+            {
+              "championId": "Ezreal",
+              "games": 16,
+              "wins": 9
+            },
+            {
+              "championId": "Varus",
+              "games": 13,
+              "wins": 10
+            },
+            {
+              "championId": "Jhin",
+              "games": 13,
+              "wins": 7
+            },
+            {
+              "championId": "Corki",
+              "games": 12,
+              "wins": 10
+            },
+            {
+              "championId": "Lucian",
+              "games": 9,
+              "wins": 6
+            },
+            {
+              "championId": "Senna",
+              "games": 6,
+              "wins": 5
+            },
+            {
+              "championId": "Yunara",
+              "games": 5,
+              "wins": 5
+            },
+            {
+              "championId": "Caitlyn",
+              "games": 5,
+              "wins": 3
+            },
+            {
+              "championId": "Ashe",
+              "games": 5,
+              "wins": 1
+            },
+            {
+              "championId": "KaiSa",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "MissFortune",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "Sivir",
+              "games": 4,
+              "wins": 3
+            }
+          ]
+        },
+        "29034": {
+          "games": 52,
+          "distinctChampions": 17,
+          "gamesOnUncataloguedChampions": 2,
+          "champions": [
+            {
+              "championId": "Rumble",
+              "games": 10,
+              "wins": 4
+            },
+            {
+              "championId": "Sion",
+              "games": 8,
+              "wins": 2
+            },
+            {
+              "championId": "Jayce",
+              "games": 7,
+              "wins": 5
+            },
+            {
+              "championId": "KSante",
+              "games": 6,
+              "wins": 4
+            },
+            {
+              "championId": "Gnar",
+              "games": 4,
+              "wins": 2
+            },
+            {
+              "championId": "Ambessa",
+              "games": 2,
+              "wins": 2
+            },
+            {
+              "championId": "Anivia",
+              "games": 2,
+              "wins": 1
+            },
+            {
+              "championId": "Aurora",
+              "games": 2,
+              "wins": 1
+            },
+            {
+              "championId": "Aatrox",
+              "games": 1,
+              "wins": 1
+            },
+            {
+              "championId": "Jax",
+              "games": 1,
+              "wins": 1
+            },
+            {
+              "championId": "Yorick",
+              "games": 1,
+              "wins": 1
+            },
+            {
+              "championId": "Akali",
+              "games": 1,
+              "wins": 0
+            }
+          ]
+        }
+      }
+    },
+    "47351": {
+      "games": 137,
+      "blue": {
+        "games": 68,
+        "wins": 50
+      },
+      "red": {
+        "games": 69,
+        "wins": 39
+      },
+      "draftGames": 137,
+      "phase1Bans": [
+        {
+          "championId": "Varus",
+          "count": 36
+        },
+        {
+          "championId": "Pantheon",
+          "count": 24
+        },
+        {
+          "championId": "Orianna",
+          "count": 22
+        },
+        {
+          "championId": "Karma",
+          "count": 19
+        },
+        {
+          "championId": "Vi",
+          "count": 18
+        }
+      ],
+      "blueFirstPicks": [
+        {
+          "championId": "Azir",
+          "count": 6
+        },
+        {
+          "championId": "Vi",
+          "count": 6
+        },
+        {
+          "championId": "Yone",
+          "count": 5
+        },
+        {
+          "championId": "Ezreal",
+          "count": 4
+        },
+        {
+          "championId": "Gwen",
+          "count": 4
+        }
+      ],
+      "lastPickRoles": {
+        "TOP": 19,
+        "JNG": 6,
+        "MID": 10,
+        "BOT": 6,
+        "SUP": 22
+      },
+      "firstRotationRoles": {
+        "TOP": 30,
+        "JNG": 51,
+        "MID": 50,
+        "BOT": 41,
+        "SUP": 28
+      },
+      "pairs": [
+        {
+          "champions": [
+            "Corki",
+            "Sejuani"
+          ],
+          "games": 7,
+          "wins": 5
+        },
+        {
+          "champions": [
+            "Ezreal",
+            "Vi"
+          ],
+          "games": 7,
+          "wins": 4
+        },
+        {
+          "champions": [
+            "Alistar",
+            "Skarner"
+          ],
+          "games": 6,
+          "wins": 5
+        },
+        {
+          "champions": [
+            "Ashe",
+            "Seraphine"
+          ],
+          "games": 6,
+          "wins": 5
+        },
+        {
+          "champions": [
+            "Corki",
+            "Nami"
+          ],
+          "games": 6,
+          "wins": 5
+        }
+      ],
+      "players": {
+        "21565": {
+          "games": 91,
+          "distinctChampions": 19,
+          "gamesOnUncataloguedChampions": 0,
+          "champions": [
+            {
+              "championId": "Azir",
+              "games": 10,
+              "wins": 7
+            },
+            {
+              "championId": "Orianna",
+              "games": 10,
+              "wins": 7
+            },
+            {
+              "championId": "Yone",
+              "games": 10,
+              "wins": 6
+            },
+            {
+              "championId": "Sylas",
+              "games": 9,
+              "wins": 8
+            },
+            {
+              "championId": "Taliyah",
+              "games": 9,
+              "wins": 7
+            },
+            {
+              "championId": "Ryze",
+              "games": 8,
+              "wins": 1
+            },
+            {
+              "championId": "Aurora",
+              "games": 6,
+              "wins": 5
+            },
+            {
+              "championId": "Akali",
+              "games": 5,
+              "wins": 3
+            },
+            {
+              "championId": "Corki",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "Syndra",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "Hwei",
+              "games": 4,
+              "wins": 2
+            },
+            {
+              "championId": "Viktor",
+              "games": 3,
+              "wins": 2
+            }
+          ]
+        },
+        "22956": {
+          "games": 137,
+          "distinctChampions": 24,
+          "gamesOnUncataloguedChampions": 1,
+          "champions": [
+            {
+              "championId": "Renekton",
+              "games": 20,
+              "wins": 14
+            },
+            {
+              "championId": "Gnar",
+              "games": 19,
+              "wins": 16
+            },
+            {
+              "championId": "Ambessa",
+              "games": 16,
+              "wins": 11
+            },
+            {
+              "championId": "Rumble",
+              "games": 15,
+              "wins": 9
+            },
+            {
+              "championId": "KSante",
+              "games": 13,
+              "wins": 7
+            },
+            {
+              "championId": "Gwen",
+              "games": 7,
+              "wins": 5
+            },
+            {
+              "championId": "Sion",
+              "games": 7,
+              "wins": 5
+            },
+            {
+              "championId": "Aurora",
+              "games": 6,
+              "wins": 5
+            },
+            {
+              "championId": "Camille",
+              "games": 4,
+              "wins": 4
+            },
+            {
+              "championId": "Jayce",
+              "games": 4,
+              "wins": 2
+            },
+            {
+              "championId": "Galio",
+              "games": 3,
+              "wins": 2
+            },
+            {
+              "championId": "RekSai",
+              "games": 3,
+              "wins": 2
+            }
+          ]
+        },
+        "23468": {
+          "games": 27,
+          "distinctChampions": 11,
+          "gamesOnUncataloguedChampions": 0,
+          "champions": [
+            {
+              "championId": "Ezreal",
+              "games": 8,
+              "wins": 5
+            },
+            {
+              "championId": "Kalista",
+              "games": 4,
+              "wins": 4
+            },
+            {
+              "championId": "Ziggs",
+              "games": 3,
+              "wins": 2
+            },
+            {
+              "championId": "Caitlyn",
+              "games": 2,
+              "wins": 1
+            },
+            {
+              "championId": "Jhin",
+              "games": 2,
+              "wins": 1
+            },
+            {
+              "championId": "Yunara",
+              "games": 2,
+              "wins": 1
+            },
+            {
+              "championId": "Lucian",
+              "games": 2,
+              "wins": 0
+            },
+            {
+              "championId": "Ashe",
+              "games": 1,
+              "wins": 1
+            },
+            {
+              "championId": "Cassiopeia",
+              "games": 1,
+              "wins": 1
+            },
+            {
+              "championId": "Corki",
+              "games": 1,
+              "wins": 1
+            },
+            {
+              "championId": "Viktor",
+              "games": 1,
+              "wins": 0
+            }
+          ]
+        },
+        "24165": {
+          "games": 137,
+          "distinctChampions": 20,
+          "gamesOnUncataloguedChampions": 0,
+          "champions": [
+            {
+              "championId": "Vi",
+              "games": 17,
+              "wins": 12
+            },
+            {
+              "championId": "Wukong",
+              "games": 15,
+              "wins": 10
+            },
+            {
+              "championId": "Sejuani",
+              "games": 15,
+              "wins": 9
+            },
+            {
+              "championId": "JarvanIV",
+              "games": 12,
+              "wins": 7
+            },
+            {
+              "championId": "Skarner",
+              "games": 11,
+              "wins": 7
+            },
+            {
+              "championId": "XinZhao",
+              "games": 10,
+              "wins": 5
+            },
+            {
+              "championId": "Nocturne",
+              "games": 10,
+              "wins": 4
+            },
+            {
+              "championId": "Poppy",
+              "games": 7,
+              "wins": 7
+            },
+            {
+              "championId": "Maokai",
+              "games": 6,
+              "wins": 4
+            },
+            {
+              "championId": "Trundle",
+              "games": 6,
+              "wins": 4
+            },
+            {
+              "championId": "Pantheon",
+              "games": 5,
+              "wins": 3
+            },
+            {
+              "championId": "LeeSin",
+              "games": 5,
+              "wins": 2
+            }
+          ]
+        },
+        "24843": {
+          "games": 137,
+          "distinctChampions": 20,
+          "gamesOnUncataloguedChampions": 0,
+          "champions": [
+            {
+              "championId": "Alistar",
+              "games": 17,
+              "wins": 13
+            },
+            {
+              "championId": "Nautilus",
+              "games": 15,
+              "wins": 8
+            },
+            {
+              "championId": "Rakan",
+              "games": 13,
+              "wins": 10
+            },
+            {
+              "championId": "Bard",
+              "games": 12,
+              "wins": 8
+            },
+            {
+              "championId": "Neeko",
+              "games": 10,
+              "wins": 8
+            },
+            {
+              "championId": "Seraphine",
+              "games": 9,
+              "wins": 7
+            },
+            {
+              "championId": "Nami",
+              "games": 8,
+              "wins": 6
+            },
+            {
+              "championId": "Karma",
+              "games": 8,
+              "wins": 5
+            },
+            {
+              "championId": "Leona",
+              "games": 7,
+              "wins": 3
+            },
+            {
+              "championId": "Lulu",
+              "games": 7,
+              "wins": 2
+            },
+            {
+              "championId": "Braum",
+              "games": 6,
+              "wins": 5
+            },
+            {
+              "championId": "Renata",
+              "games": 6,
+              "wins": 5
+            }
+          ]
+        }
+      }
+    },
+    "47363": {
+      "games": 112,
+      "blue": {
+        "games": 67,
+        "wins": 40
+      },
+      "red": {
+        "games": 45,
+        "wins": 23
+      },
+      "draftGames": 111,
+      "phase1Bans": [
+        {
+          "championId": "Yone",
+          "count": 46
+        },
+        {
+          "championId": "Varus",
+          "count": 27
+        },
+        {
+          "championId": "Gwen",
+          "count": 21
+        },
+        {
+          "championId": "Vi",
+          "count": 20
+        },
+        {
+          "championId": "Orianna",
+          "count": 17
+        }
+      ],
+      "blueFirstPicks": [
+        {
+          "championId": "Varus",
+          "count": 9
+        },
+        {
+          "championId": "Rumble",
+          "count": 6
+        },
+        {
+          "championId": "Vi",
+          "count": 5
+        },
+        {
+          "championId": "Orianna",
+          "count": 4
+        },
+        {
+          "championId": "Seraphine",
+          "count": 3
+        }
+      ],
+      "lastPickRoles": {
+        "TOP": 15,
+        "JNG": 3,
+        "MID": 9,
+        "BOT": 5,
+        "SUP": 17
+      },
+      "firstRotationRoles": {
+        "TOP": 22,
+        "JNG": 40,
+        "MID": 35,
+        "BOT": 39,
+        "SUP": 24
+      },
+      "pairs": [
+        {
+          "champions": [
+            "Rakan",
+            "Xayah"
+          ],
+          "games": 8,
+          "wins": 6
+        },
+        {
+          "champions": [
+            "Ashe",
+            "Seraphine"
+          ],
+          "games": 6,
+          "wins": 5
+        },
+        {
+          "champions": [
+            "KaiSa",
+            "Rakan"
+          ],
+          "games": 6,
+          "wins": 2
+        },
+        {
+          "champions": [
+            "Neeko",
+            "Rumble"
+          ],
+          "games": 5,
+          "wins": 3
+        },
+        {
+          "champions": [
+            "Pantheon",
+            "Rumble"
+          ],
+          "games": 5,
+          "wins": 3
+        }
+      ],
+      "players": {
+        "21655": {
+          "games": 112,
+          "distinctChampions": 20,
+          "gamesOnUncataloguedChampions": 0,
+          "champions": [
+            {
+              "championId": "Ezreal",
+              "games": 15,
+              "wins": 8
+            },
+            {
+              "championId": "KaiSa",
+              "games": 13,
+              "wins": 8
+            },
+            {
+              "championId": "Varus",
+              "games": 11,
+              "wins": 8
+            },
+            {
+              "championId": "Corki",
+              "games": 10,
+              "wins": 6
+            },
+            {
+              "championId": "Xayah",
+              "games": 9,
+              "wins": 7
+            },
+            {
+              "championId": "Lucian",
+              "games": 8,
+              "wins": 4
+            },
+            {
+              "championId": "Ashe",
+              "games": 7,
+              "wins": 5
+            },
+            {
+              "championId": "Yunara",
+              "games": 7,
+              "wins": 3
+            },
+            {
+              "championId": "Jhin",
+              "games": 7,
+              "wins": 2
+            },
+            {
+              "championId": "Caitlyn",
+              "games": 5,
+              "wins": 4
+            },
+            {
+              "championId": "Kalista",
+              "games": 5,
+              "wins": 3
+            },
+            {
+              "championId": "Aphelios",
+              "games": 5,
+              "wins": 2
+            }
+          ]
+        },
+        "23109": {
+          "games": 106,
+          "distinctChampions": 24,
+          "gamesOnUncataloguedChampions": 1,
+          "champions": [
+            {
+              "championId": "Vi",
+              "games": 15,
+              "wins": 6
+            },
+            {
+              "championId": "XinZhao",
+              "games": 12,
+              "wins": 5
+            },
+            {
+              "championId": "JarvanIV",
+              "games": 11,
+              "wins": 6
+            },
+            {
+              "championId": "Wukong",
+              "games": 10,
+              "wins": 6
+            },
+            {
+              "championId": "LeeSin",
+              "games": 9,
+              "wins": 7
+            },
+            {
+              "championId": "Naafiri",
+              "games": 8,
+              "wins": 8
+            },
+            {
+              "championId": "Pantheon",
+              "games": 8,
+              "wins": 6
+            },
+            {
+              "championId": "Trundle",
+              "games": 5,
+              "wins": 3
+            },
+            {
+              "championId": "Sejuani",
+              "games": 4,
+              "wins": 1
+            },
+            {
+              "championId": "Nocturne",
+              "games": 3,
+              "wins": 3
+            },
+            {
+              "championId": "Skarner",
+              "games": 3,
+              "wins": 1
+            },
+            {
+              "championId": "Poppy",
+              "games": 3,
+              "wins": 0
+            }
+          ]
+        },
+        "23325": {
+          "games": 152,
+          "distinctChampions": 19,
+          "gamesOnUncataloguedChampions": 1,
+          "champions": [
+            {
+              "championId": "Rumble",
+              "games": 23,
+              "wins": 11
+            },
+            {
+              "championId": "Ambessa",
+              "games": 20,
+              "wins": 4
+            },
+            {
+              "championId": "Sion",
+              "games": 17,
+              "wins": 12
+            },
+            {
+              "championId": "Renekton",
+              "games": 17,
+              "wins": 11
+            },
+            {
+              "championId": "Yorick",
+              "games": 13,
+              "wins": 5
+            },
+            {
+              "championId": "Jax",
+              "games": 11,
+              "wins": 3
+            },
+            {
+              "championId": "Ornn",
+              "games": 8,
+              "wins": 5
+            },
+            {
+              "championId": "KSante",
+              "games": 5,
+              "wins": 3
+            },
+            {
+              "championId": "Gnar",
+              "games": 5,
+              "wins": 2
+            },
+            {
+              "championId": "Jayce",
+              "games": 5,
+              "wins": 2
+            },
+            {
+              "championId": "Aurora",
+              "games": 5,
+              "wins": 1
+            },
+            {
+              "championId": "Gwen",
+              "games": 5,
+              "wins": 0
+            }
+          ]
+        },
+        "23783": {
+          "games": 125,
+          "distinctChampions": 21,
+          "gamesOnUncataloguedChampions": 0,
+          "champions": [
+            {
+              "championId": "Ryze",
+              "games": 17,
+              "wins": 11
+            },
+            {
+              "championId": "Orianna",
+              "games": 14,
+              "wins": 7
+            },
+            {
+              "championId": "Yone",
+              "games": 13,
+              "wins": 9
+            },
+            {
+              "championId": "Viktor",
+              "games": 13,
+              "wins": 8
+            },
+            {
+              "championId": "Aurora",
+              "games": 12,
+              "wins": 7
+            },
+            {
+              "championId": "Azir",
+              "games": 10,
+              "wins": 3
+            },
+            {
+              "championId": "Galio",
+              "games": 7,
+              "wins": 5
+            },
+            {
+              "championId": "Ahri",
+              "games": 7,
+              "wins": 3
+            },
+            {
+              "championId": "Akali",
+              "games": 6,
+              "wins": 6
+            },
+            {
+              "championId": "Sylas",
+              "games": 6,
+              "wins": 4
+            },
+            {
+              "championId": "Taliyah",
+              "games": 6,
+              "wins": 4
+            },
+            {
+              "championId": "Annie",
+              "games": 3,
+              "wins": 2
+            }
+          ]
+        },
+        "24153": {
+          "games": 112,
+          "distinctChampions": 20,
+          "gamesOnUncataloguedChampions": 1,
+          "champions": [
+            {
+              "championId": "Rakan",
+              "games": 16,
+              "wins": 9
+            },
+            {
+              "championId": "Rell",
+              "games": 12,
+              "wins": 8
+            },
+            {
+              "championId": "Nautilus",
+              "games": 11,
+              "wins": 7
+            },
+            {
+              "championId": "Neeko",
+              "games": 9,
+              "wins": 6
+            },
+            {
+              "championId": "Alistar",
+              "games": 9,
+              "wins": 4
+            },
+            {
+              "championId": "Renata",
+              "games": 8,
+              "wins": 4
+            },
+            {
+              "championId": "Seraphine",
+              "games": 6,
+              "wins": 5
+            },
+            {
+              "championId": "Bard",
+              "games": 5,
+              "wins": 4
+            },
+            {
+              "championId": "Poppy",
+              "games": 5,
+              "wins": 4
+            },
+            {
+              "championId": "Nami",
+              "games": 5,
+              "wins": 3
+            },
+            {
+              "championId": "Karma",
+              "games": 5,
+              "wins": 1
+            },
+            {
+              "championId": "Pantheon",
+              "games": 4,
+              "wins": 3
+            }
+          ]
+        }
+      }
+    },
+    "47380": {
+      "games": 117,
+      "blue": {
+        "games": 71,
+        "wins": 50
+      },
+      "red": {
+        "games": 46,
+        "wins": 31
+      },
+      "draftGames": 115,
+      "phase1Bans": [
+        {
+          "championId": "Rumble",
+          "count": 48
+        },
+        {
+          "championId": "Varus",
+          "count": 36
+        },
+        {
+          "championId": "Orianna",
+          "count": 23
+        },
+        {
+          "championId": "Azir",
+          "count": 16
+        },
+        {
+          "championId": "Yunara",
+          "count": 15
+        }
+      ],
+      "blueFirstPicks": [
+        {
+          "championId": "Varus",
+          "count": 7
+        },
+        {
+          "championId": "Azir",
+          "count": 5
+        },
+        {
+          "championId": "Orianna",
+          "count": 5
+        },
+        {
+          "championId": "Ezreal",
+          "count": 4
+        },
+        {
+          "championId": "Yunara",
+          "count": 4
+        }
+      ],
+      "lastPickRoles": {
+        "TOP": 36,
+        "JNG": 3,
+        "MID": 7,
+        "BOT": 5,
+        "SUP": 10
+      },
+      "firstRotationRoles": {
+        "TOP": 12,
+        "JNG": 46,
+        "MID": 39,
+        "BOT": 52,
+        "SUP": 27
+      },
+      "pairs": [
+        {
+          "champions": [
+            "Ezreal",
+            "Leona"
+          ],
+          "games": 8,
+          "wins": 5
+        },
+        {
+          "champions": [
+            "Lulu",
+            "Yunara"
+          ],
+          "games": 7,
+          "wins": 5
+        },
+        {
+          "champions": [
+            "Alistar",
+            "Varus"
+          ],
+          "games": 6,
+          "wins": 6
+        },
+        {
+          "champions": [
+            "Bard",
+            "Caitlyn"
+          ],
+          "games": 6,
+          "wins": 4
+        },
+        {
+          "champions": [
+            "KaiSa",
+            "Taliyah"
+          ],
+          "games": 5,
+          "wins": 4
+        }
+      ],
+      "players": {
+        "21238": {
+          "games": 117,
+          "distinctChampions": 24,
+          "gamesOnUncataloguedChampions": 0,
+          "champions": [
+            {
+              "championId": "Orianna",
+              "games": 13,
+              "wins": 11
+            },
+            {
+              "championId": "Taliyah",
+              "games": 12,
+              "wins": 10
+            },
+            {
+              "championId": "Ahri",
+              "games": 11,
+              "wins": 8
+            },
+            {
+              "championId": "Azir",
+              "games": 9,
+              "wins": 7
+            },
+            {
+              "championId": "Aurora",
+              "games": 9,
+              "wins": 6
+            },
+            {
+              "championId": "Ryze",
+              "games": 8,
+              "wins": 4
+            },
+            {
+              "championId": "Annie",
+              "games": 7,
+              "wins": 6
+            },
+            {
+              "championId": "LeBlanc",
+              "games": 6,
+              "wins": 4
+            },
+            {
+              "championId": "Viktor",
+              "games": 6,
+              "wins": 4
+            },
+            {
+              "championId": "Galio",
+              "games": 5,
+              "wins": 4
+            },
+            {
+              "championId": "Anivia",
+              "games": 5,
+              "wins": 3
+            },
+            {
+              "championId": "Akali",
+              "games": 4,
+              "wins": 3
+            }
+          ]
+        },
+        "22523": {
+          "games": 112,
+          "distinctChampions": 29,
+          "gamesOnUncataloguedChampions": 6,
+          "champions": [
+            {
+              "championId": "KSante",
+              "games": 17,
+              "wins": 14
+            },
+            {
+              "championId": "Sion",
+              "games": 8,
+              "wins": 7
+            },
+            {
+              "championId": "Jax",
+              "games": 7,
+              "wins": 7
+            },
+            {
+              "championId": "Gnar",
+              "games": 7,
+              "wins": 6
+            },
+            {
+              "championId": "Renekton",
+              "games": 7,
+              "wins": 2
+            },
+            {
+              "championId": "Kled",
+              "games": 6,
+              "wins": 5
+            },
+            {
+              "championId": "Ornn",
+              "games": 6,
+              "wins": 3
+            },
+            {
+              "championId": "Yasuo",
+              "games": 6,
+              "wins": 3
+            },
+            {
+              "championId": "Poppy",
+              "games": 4,
+              "wins": 4
+            },
+            {
+              "championId": "Galio",
+              "games": 4,
+              "wins": 2
+            },
+            {
+              "championId": "Rumble",
+              "games": 4,
+              "wins": 2
+            },
+            {
+              "championId": "Chogath",
+              "games": 3,
+              "wins": 3
+            }
+          ]
+        },
+        "22767": {
+          "games": 117,
+          "distinctChampions": 16,
+          "gamesOnUncataloguedChampions": 1,
+          "champions": [
+            {
+              "championId": "Alistar",
+              "games": 17,
+              "wins": 14
+            },
+            {
+              "championId": "Lulu",
+              "games": 12,
+              "wins": 9
+            },
+            {
+              "championId": "Leona",
+              "games": 11,
+              "wins": 7
+            },
+            {
+              "championId": "Rell",
+              "games": 11,
+              "wins": 4
+            },
+            {
+              "championId": "Bard",
+              "games": 10,
+              "wins": 8
+            },
+            {
+              "championId": "Rakan",
+              "games": 10,
+              "wins": 6
+            },
+            {
+              "championId": "Nautilus",
+              "games": 8,
+              "wins": 5
+            },
+            {
+              "championId": "Neeko",
+              "games": 7,
+              "wins": 6
+            },
+            {
+              "championId": "Braum",
+              "games": 7,
+              "wins": 5
+            },
+            {
+              "championId": "Karma",
+              "games": 5,
+              "wins": 4
+            },
+            {
+              "championId": "Seraphine",
+              "games": 5,
+              "wins": 4
+            },
+            {
+              "championId": "Nami",
+              "games": 4,
+              "wins": 4
+            }
+          ]
+        },
+        "22953": {
+          "games": 117,
+          "distinctChampions": 17,
+          "gamesOnUncataloguedChampions": 0,
+          "champions": [
+            {
+              "championId": "Ezreal",
+              "games": 19,
+              "wins": 12
+            },
+            {
+              "championId": "Caitlyn",
+              "games": 13,
+              "wins": 9
+            },
+            {
+              "championId": "KaiSa",
+              "games": 13,
+              "wins": 9
+            },
+            {
+              "championId": "Sivir",
+              "games": 11,
+              "wins": 11
+            },
+            {
+              "championId": "Varus",
+              "games": 11,
+              "wins": 10
+            },
+            {
+              "championId": "Yunara",
+              "games": 11,
+              "wins": 7
+            },
+            {
+              "championId": "Ashe",
+              "games": 8,
+              "wins": 7
+            },
+            {
+              "championId": "Xayah",
+              "games": 7,
+              "wins": 4
+            },
+            {
+              "championId": "Corki",
+              "games": 7,
+              "wins": 3
+            },
+            {
+              "championId": "MissFortune",
+              "games": 4,
+              "wins": 1
+            },
+            {
+              "championId": "Kalista",
+              "games": 3,
+              "wins": 1
+            },
+            {
+              "championId": "Draven",
+              "games": 2,
+              "wins": 2
+            }
+          ]
+        },
+        "25847": {
+          "games": 117,
+          "distinctChampions": 21,
+          "gamesOnUncataloguedChampions": 2,
+          "champions": [
+            {
+              "championId": "XinZhao",
+              "games": 24,
+              "wins": 16
+            },
+            {
+              "championId": "Pantheon",
+              "games": 14,
+              "wins": 11
+            },
+            {
+              "championId": "Wukong",
+              "games": 9,
+              "wins": 7
+            },
+            {
+              "championId": "Maokai",
+              "games": 8,
+              "wins": 7
+            },
+            {
+              "championId": "Vi",
+              "games": 8,
+              "wins": 4
+            },
+            {
+              "championId": "JarvanIV",
+              "games": 7,
+              "wins": 5
+            },
+            {
+              "championId": "DrMundo",
+              "games": 6,
+              "wins": 4
+            },
+            {
+              "championId": "Skarner",
+              "games": 6,
+              "wins": 4
+            },
+            {
+              "championId": "Aatrox",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "Trundle",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "Zyra",
+              "games": 4,
+              "wins": 2
+            },
+            {
+              "championId": "Nocturne",
+              "games": 4,
+              "wins": 1
+            }
+          ]
+        }
+      }
+    },
+    "47494": {
+      "games": 108,
+      "blue": {
+        "games": 52,
+        "wins": 35
+      },
+      "red": {
+        "games": 56,
+        "wins": 34
+      },
+      "draftGames": 108,
+      "phase1Bans": [
+        {
+          "championId": "Taliyah",
+          "count": 34
+        },
+        {
+          "championId": "Yone",
+          "count": 34
+        },
+        {
+          "championId": "Azir",
+          "count": 25
+        },
+        {
+          "championId": "Vi",
+          "count": 23
+        },
+        {
+          "championId": "Pantheon",
+          "count": 18
+        }
+      ],
+      "blueFirstPicks": [
+        {
+          "championId": "Gwen",
+          "count": 6
+        },
+        {
+          "championId": "Viktor",
+          "count": 6
+        },
+        {
+          "championId": "Azir",
+          "count": 4
+        },
+        {
+          "championId": "Rumble",
+          "count": 4
+        },
+        {
+          "championId": "Annie",
+          "count": 3
+        }
+      ],
+      "lastPickRoles": {
+        "TOP": 9,
+        "JNG": 1,
+        "MID": 4,
+        "BOT": 12,
+        "SUP": 30
+      },
+      "firstRotationRoles": {
+        "TOP": 38,
+        "JNG": 53,
+        "MID": 50,
+        "BOT": 18,
+        "SUP": 5
+      },
+      "pairs": [
+        {
+          "champions": [
+            "Rakan",
+            "Xayah"
+          ],
+          "games": 8,
+          "wins": 7
+        },
+        {
+          "champions": [
+            "Braum",
+            "Lucian"
+          ],
+          "games": 6,
+          "wins": 4
+        },
+        {
+          "champions": [
+            "Bard",
+            "Orianna"
+          ],
+          "games": 5,
+          "wins": 5
+        },
+        {
+          "champions": [
+            "Gwen",
+            "Jhin"
+          ],
+          "games": 5,
+          "wins": 5
+        },
+        {
+          "champions": [
+            "Pantheon",
+            "Xayah"
+          ],
+          "games": 5,
+          "wins": 4
+        }
+      ],
+      "players": {
+        "20728": {
+          "games": 108,
+          "distinctChampions": 21,
+          "gamesOnUncataloguedChampions": 1,
+          "champions": [
+            {
+              "championId": "Rumble",
+              "games": 16,
+              "wins": 11
+            },
+            {
+              "championId": "Gwen",
+              "games": 15,
+              "wins": 11
+            },
+            {
+              "championId": "Ambessa",
+              "games": 9,
+              "wins": 6
+            },
+            {
+              "championId": "Jayce",
+              "games": 9,
+              "wins": 6
+            },
+            {
+              "championId": "Jax",
+              "games": 9,
+              "wins": 5
+            },
+            {
+              "championId": "Sion",
+              "games": 8,
+              "wins": 2
+            },
+            {
+              "championId": "Renekton",
+              "games": 6,
+              "wins": 6
+            },
+            {
+              "championId": "Aurora",
+              "games": 5,
+              "wins": 2
+            },
+            {
+              "championId": "Yorick",
+              "games": 5,
+              "wins": 2
+            },
+            {
+              "championId": "KSante",
+              "games": 4,
+              "wins": 4
+            },
+            {
+              "championId": "Gragas",
+              "games": 4,
+              "wins": 2
+            },
+            {
+              "championId": "Camille",
+              "games": 3,
+              "wins": 3
+            }
+          ]
+        },
+        "20763": {
+          "games": 108,
+          "distinctChampions": 19,
+          "gamesOnUncataloguedChampions": 0,
+          "champions": [
+            {
+              "championId": "Viktor",
+              "games": 19,
+              "wins": 13
+            },
+            {
+              "championId": "Galio",
+              "games": 13,
+              "wins": 7
+            },
+            {
+              "championId": "Orianna",
+              "games": 12,
+              "wins": 8
+            },
+            {
+              "championId": "Ryze",
+              "games": 12,
+              "wins": 8
+            },
+            {
+              "championId": "Azir",
+              "games": 10,
+              "wins": 8
+            },
+            {
+              "championId": "Taliyah",
+              "games": 7,
+              "wins": 6
+            },
+            {
+              "championId": "Ahri",
+              "games": 7,
+              "wins": 4
+            },
+            {
+              "championId": "Annie",
+              "games": 6,
+              "wins": 4
+            },
+            {
+              "championId": "Sylas",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "Akali",
+              "games": 3,
+              "wins": 2
+            },
+            {
+              "championId": "Aurora",
+              "games": 3,
+              "wins": 2
+            },
+            {
+              "championId": "Yone",
+              "games": 3,
+              "wins": 0
+            }
+          ]
+        },
+        "21690": {
+          "games": 108,
+          "distinctChampions": 19,
+          "gamesOnUncataloguedChampions": 2,
+          "champions": [
+            {
+              "championId": "XinZhao",
+              "games": 19,
+              "wins": 14
+            },
+            {
+              "championId": "Pantheon",
+              "games": 12,
+              "wins": 7
+            },
+            {
+              "championId": "Nocturne",
+              "games": 11,
+              "wins": 9
+            },
+            {
+              "championId": "Skarner",
+              "games": 10,
+              "wins": 5
+            },
+            {
+              "championId": "Wukong",
+              "games": 9,
+              "wins": 8
+            },
+            {
+              "championId": "JarvanIV",
+              "games": 8,
+              "wins": 5
+            },
+            {
+              "championId": "Trundle",
+              "games": 6,
+              "wins": 5
+            },
+            {
+              "championId": "Vi",
+              "games": 6,
+              "wins": 3
+            },
+            {
+              "championId": "Sejuani",
+              "games": 6,
+              "wins": 2
+            },
+            {
+              "championId": "LeeSin",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "Lillia",
+              "games": 3,
+              "wins": 2
+            },
+            {
+              "championId": "Viego",
+              "games": 3,
+              "wins": 2
+            }
+          ]
+        },
+        "24427": {
+          "games": 86,
+          "distinctChampions": 17,
+          "gamesOnUncataloguedChampions": 0,
+          "champions": [
+            {
+              "championId": "Jhin",
+              "games": 15,
+              "wins": 11
+            },
+            {
+              "championId": "Xayah",
+              "games": 13,
+              "wins": 10
+            },
+            {
+              "championId": "Lucian",
+              "games": 11,
+              "wins": 7
+            },
+            {
+              "championId": "Sivir",
+              "games": 9,
+              "wins": 8
+            },
+            {
+              "championId": "Varus",
+              "games": 8,
+              "wins": 4
+            },
+            {
+              "championId": "MissFortune",
+              "games": 6,
+              "wins": 5
+            },
+            {
+              "championId": "Corki",
+              "games": 6,
+              "wins": 2
+            },
+            {
+              "championId": "Ashe",
+              "games": 3,
+              "wins": 1
+            },
+            {
+              "championId": "Ziggs",
+              "games": 3,
+              "wins": 1
+            },
+            {
+              "championId": "Kalista",
+              "games": 2,
+              "wins": 2
+            },
+            {
+              "championId": "Aphelios",
+              "games": 2,
+              "wins": 1
+            },
+            {
+              "championId": "Senna",
+              "games": 2,
+              "wins": 1
+            }
+          ]
+        },
+        "26121": {
+          "games": 108,
+          "distinctChampions": 21,
+          "gamesOnUncataloguedChampions": 1,
+          "champions": [
+            {
+              "championId": "Rakan",
+              "games": 14,
+              "wins": 10
+            },
+            {
+              "championId": "Poppy",
+              "games": 13,
+              "wins": 10
+            },
+            {
+              "championId": "Bard",
+              "games": 10,
+              "wins": 8
+            },
+            {
+              "championId": "Neeko",
+              "games": 10,
+              "wins": 4
+            },
+            {
+              "championId": "Alistar",
+              "games": 8,
+              "wins": 4
+            },
+            {
+              "championId": "Renata",
+              "games": 8,
+              "wins": 3
+            },
+            {
+              "championId": "Braum",
+              "games": 7,
+              "wins": 4
+            },
+            {
+              "championId": "Rell",
+              "games": 6,
+              "wins": 5
+            },
+            {
+              "championId": "Lulu",
+              "games": 5,
+              "wins": 4
+            },
+            {
+              "championId": "Elise",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "Leona",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "Karma",
+              "games": 3,
+              "wins": 2
+            }
+          ]
+        }
+      }
+    },
+    "47558": {
+      "games": 115,
+      "blue": {
+        "games": 44,
+        "wins": 34
+      },
+      "red": {
+        "games": 71,
+        "wins": 52
+      },
+      "draftGames": 115,
+      "phase1Bans": [
+        {
+          "championId": "Kalista",
+          "count": 47
+        },
+        {
+          "championId": "Vi",
+          "count": 28
+        },
+        {
+          "championId": "Azir",
+          "count": 22
+        },
+        {
+          "championId": "Varus",
+          "count": 21
+        },
+        {
+          "championId": "Skarner",
+          "count": 19
+        }
+      ],
+      "blueFirstPicks": [
+        {
+          "championId": "Pantheon",
+          "count": 5
+        },
+        {
+          "championId": "Azir",
+          "count": 4
+        },
+        {
+          "championId": "Gwen",
+          "count": 4
+        },
+        {
+          "championId": "Wukong",
+          "count": 4
+        },
+        {
+          "championId": "Jayce",
+          "count": 3
+        }
+      ],
+      "lastPickRoles": {
+        "TOP": 19,
+        "JNG": 3,
+        "MID": 8,
+        "BOT": 12,
+        "SUP": 29
+      },
+      "firstRotationRoles": {
+        "TOP": 39,
+        "JNG": 63,
+        "MID": 41,
+        "BOT": 29,
+        "SUP": 14
+      },
+      "pairs": [
+        {
+          "champions": [
+            "Corki",
+            "Gwen"
+          ],
+          "games": 8,
+          "wins": 8
+        },
+        {
+          "champions": [
+            "Braum",
+            "Lucian"
+          ],
+          "games": 6,
+          "wins": 5
+        },
+        {
+          "champions": [
+            "Gwen",
+            "Wukong"
+          ],
+          "games": 6,
+          "wins": 5
+        },
+        {
+          "champions": [
+            "Azir",
+            "Corki"
+          ],
+          "games": 5,
+          "wins": 5
+        },
+        {
+          "champions": [
+            "Rakan",
+            "XinZhao"
+          ],
+          "games": 5,
+          "wins": 5
+        }
+      ],
+      "players": {
+        "21233": {
+          "games": 115,
+          "distinctChampions": 19,
+          "gamesOnUncataloguedChampions": 2,
+          "champions": [
+            {
+              "championId": "XinZhao",
+              "games": 21,
+              "wins": 17
+            },
+            {
+              "championId": "Vi",
+              "games": 15,
+              "wins": 13
+            },
+            {
+              "championId": "Skarner",
+              "games": 12,
+              "wins": 11
+            },
+            {
+              "championId": "Pantheon",
+              "games": 12,
+              "wins": 10
+            },
+            {
+              "championId": "Wukong",
+              "games": 12,
+              "wins": 10
+            },
+            {
+              "championId": "Nidalee",
+              "games": 7,
+              "wins": 6
+            },
+            {
+              "championId": "LeeSin",
+              "games": 6,
+              "wins": 2
+            },
+            {
+              "championId": "Naafiri",
+              "games": 5,
+              "wins": 4
+            },
+            {
+              "championId": "Maokai",
+              "games": 3,
+              "wins": 2
+            },
+            {
+              "championId": "Nocturne",
+              "games": 3,
+              "wins": 2
+            },
+            {
+              "championId": "Trundle",
+              "games": 3,
+              "wins": 0
+            },
+            {
+              "championId": "JarvanIV",
+              "games": 2,
+              "wins": 2
+            }
+          ]
+        },
+        "21335": {
+          "games": 115,
+          "distinctChampions": 22,
+          "gamesOnUncataloguedChampions": 3,
+          "champions": [
+            {
+              "championId": "Gwen",
+              "games": 20,
+              "wins": 17
+            },
+            {
+              "championId": "KSante",
+              "games": 11,
+              "wins": 7
+            },
+            {
+              "championId": "Rumble",
+              "games": 10,
+              "wins": 9
+            },
+            {
+              "championId": "Jayce",
+              "games": 10,
+              "wins": 7
+            },
+            {
+              "championId": "Sion",
+              "games": 9,
+              "wins": 5
+            },
+            {
+              "championId": "Aurora",
+              "games": 7,
+              "wins": 6
+            },
+            {
+              "championId": "Ornn",
+              "games": 7,
+              "wins": 5
+            },
+            {
+              "championId": "Ambessa",
+              "games": 5,
+              "wins": 5
+            },
+            {
+              "championId": "Camille",
+              "games": 5,
+              "wins": 5
+            },
+            {
+              "championId": "Renekton",
+              "games": 5,
+              "wins": 4
+            },
+            {
+              "championId": "Yorick",
+              "games": 5,
+              "wins": 4
+            },
+            {
+              "championId": "Aatrox",
+              "games": 3,
+              "wins": 3
+            }
+          ]
+        },
+        "22090": {
+          "games": 115,
+          "distinctChampions": 19,
+          "gamesOnUncataloguedChampions": 1,
+          "champions": [
+            {
+              "championId": "Jhin",
+              "games": 16,
+              "wins": 12
+            },
+            {
+              "championId": "Corki",
+              "games": 13,
+              "wins": 11
+            },
+            {
+              "championId": "Ezreal",
+              "games": 13,
+              "wins": 9
+            },
+            {
+              "championId": "KaiSa",
+              "games": 9,
+              "wins": 7
+            },
+            {
+              "championId": "Lucian",
+              "games": 8,
+              "wins": 7
+            },
+            {
+              "championId": "Xayah",
+              "games": 8,
+              "wins": 7
+            },
+            {
+              "championId": "MissFortune",
+              "games": 8,
+              "wins": 5
+            },
+            {
+              "championId": "Varus",
+              "games": 7,
+              "wins": 5
+            },
+            {
+              "championId": "Ashe",
+              "games": 5,
+              "wins": 5
+            },
+            {
+              "championId": "Kalista",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "Senna",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "Sivir",
+              "games": 4,
+              "wins": 3
+            }
+          ]
+        },
+        "22132": {
+          "games": 115,
+          "distinctChampions": 18,
+          "gamesOnUncataloguedChampions": 1,
+          "champions": [
+            {
+              "championId": "Rakan",
+              "games": 17,
+              "wins": 15
+            },
+            {
+              "championId": "Rell",
+              "games": 16,
+              "wins": 13
+            },
+            {
+              "championId": "Alistar",
+              "games": 15,
+              "wins": 11
+            },
+            {
+              "championId": "Braum",
+              "games": 11,
+              "wins": 9
+            },
+            {
+              "championId": "Neeko",
+              "games": 9,
+              "wins": 7
+            },
+            {
+              "championId": "Nautilus",
+              "games": 9,
+              "wins": 6
+            },
+            {
+              "championId": "Leona",
+              "games": 9,
+              "wins": 5
+            },
+            {
+              "championId": "Bard",
+              "games": 5,
+              "wins": 4
+            },
+            {
+              "championId": "Renata",
+              "games": 5,
+              "wins": 4
+            },
+            {
+              "championId": "Poppy",
+              "games": 4,
+              "wins": 4
+            },
+            {
+              "championId": "Blitzcrank",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "Lulu",
+              "games": 4,
+              "wins": 2
+            }
+          ]
+        },
+        "22958": {
+          "games": 115,
+          "distinctChampions": 24,
+          "gamesOnUncataloguedChampions": 3,
+          "champions": [
+            {
+              "championId": "Galio",
+              "games": 17,
+              "wins": 14
+            },
+            {
+              "championId": "Ahri",
+              "games": 12,
+              "wins": 10
+            },
+            {
+              "championId": "Azir",
+              "games": 10,
+              "wins": 9
+            },
+            {
+              "championId": "Taliyah",
+              "games": 9,
+              "wins": 8
+            },
+            {
+              "championId": "Viktor",
+              "games": 8,
+              "wins": 5
+            },
+            {
+              "championId": "Aurora",
+              "games": 7,
+              "wins": 5
+            },
+            {
+              "championId": "Sylas",
+              "games": 7,
+              "wins": 5
+            },
+            {
+              "championId": "Annie",
+              "games": 6,
+              "wins": 4
+            },
+            {
+              "championId": "Ryze",
+              "games": 6,
+              "wins": 4
+            },
+            {
+              "championId": "Corki",
+              "games": 5,
+              "wins": 4
+            },
+            {
+              "championId": "Orianna",
+              "games": 4,
+              "wins": 3
+            },
+            {
+              "championId": "Yone",
+              "games": 4,
+              "wins": 2
+            }
+          ]
+        }
+      }
+    }
+  }
+}

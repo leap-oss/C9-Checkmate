@@ -1,0 +1,194 @@
+{
+  "generatedAt": "2026-12-11T11:53:09.980Z",
+  "dataWindow": {
+    "firstGameAt": "2025-01-15T08:09:43.120Z",
+    "lastGameAt": "2026-10-13T00:26:24.783Z"
+  },
+  "cohort": {
+    "games": 1228,
+    "series": 447,
+    "decisions": 11988,
+    "eventRulesVerified": true,
+    "eventEvidence": [
+      {
+        "event": "LCK - LCK Cup 2025",
+        "rule": "Riot's 2025 Split 1 announcement specifies Fearless Draft across all regions.",
+        "sourceUrl": "https://lolesports.com/news/looking-ahead-lol-esports-2025",
+        "series": 38,
+        "games": 109
+      },
+      {
+        "event": "LCK - Split 2 2025",
+        "rule": "Riot extended Fearless Draft to regional leagues from Split 2 for the rest of 2025.",
+        "sourceUrl": "https://lolesports.com/news/fearless-draft-takes-over-2025",
+        "series": 89,
+        "games": 222
+      },
+      {
+        "event": "LCK - Split 3 2025",
+        "rule": "Riot extended Fearless Draft to regional leagues from Split 2 for the rest of 2025.",
+        "sourceUrl": "https://lolesports.com/news/fearless-draft-takes-over-2025",
+        "series": 74,
+        "games": 203
+      },
+      {
+        "event": "LEC - Winter 2025",
+        "rule": "Riot specifies Fearless Draft for all Winter playoff matches; the best-of-one regular season is excluded.",
+        "sourceUrl": "https://lolesports.com/en-GB/news/2025-lec-season-changes-all-you-need-to-know",
+        "includedStages": [
+          "Playoffs"
+        ],
+        "series": 14,
+        "games": 39
+      },
+      {
+        "event": "LEC - Spring 2025",
+        "rule": "Riot's Spring primer confirms Fearless in all EMEA multi-game series throughout Spring and the 2025 season.",
+        "sourceUrl": "https://lolesports.com/en-GB/news/lec-2025-spring-split-primer",
+        "series": 51,
+        "games": 130
+      },
+      {
+        "event": "LEC - Summer 2025",
+        "rule": "Riot extended Fearless Draft to regional leagues from Split 2 for the rest of 2025.",
+        "sourceUrl": "https://lolesports.com/news/fearless-draft-takes-over-2025",
+        "series": 29,
+        "games": 81
+      },
+      {
+        "event": "LTA North - Split 1 2025",
+        "rule": "Riot's LTA Split 1 format specifies Fearless Draft for best-of series.",
+        "sourceUrl": "https://lolesports.com/en-US/news/introducing-league-of-legends-championship-of-the-americas",
+        "series": 10,
+        "games": 24
+      },
+      {
+        "event": "LTA South - Split 1 2025",
+        "rule": "Riot's LTA Split 1 format specifies Fearless Draft for best-of series.",
+        "sourceUrl": "https://lolesports.com/en-US/news/introducing-league-of-legends-championship-of-the-americas",
+        "series": 10,
+        "games": 28
+      },
+      {
+        "event": "LTA Cross-Conference - Split 1 2025",
+        "rule": "Riot's 2025 Split 1 announcement and LTA Split 1 format specify Fearless Draft.",
+        "sourceUrl": "https://lolesports.com/en-US/news/introducing-league-of-legends-championship-of-the-americas",
+        "series": 7,
+        "games": 18
+      },
+      {
+        "event": "LTA North - Split 2 2025",
+        "rule": "The Split 2 update applies Fearless; the LTA event has a best-of-one phase followed by best-of-three/series phases, and only multi-game series are included.",
+        "sourceUrl": "https://lolesports.com/news/fearless-draft-takes-over-2025",
+        "formatSourceUrl": "https://lolesports.com/en-AU/tournament/113486836942544193/overview",
+        "series": 24,
+        "games": 67
+      },
+      {
+        "event": "LTA South - Split 2 2025",
+        "rule": "The Split 2 update applies Fearless; the LTA event has best-of-one and best-of-three/series phases, and only multi-game series are included.",
+        "sourceUrl": "https://lolesports.com/news/fearless-draft-takes-over-2025",
+        "formatSourceUrl": "https://lolesports.com/en-PH/tournament/113486838366247730/overview",
+        "series": 24,
+        "games": 69
+      },
+      {
+        "event": "LTA North - Split 3 2025",
+        "rule": "Riot extended Fearless Draft to regional leagues from Split 2 for the rest of 2025.",
+        "sourceUrl": "https://lolesports.com/news/fearless-draft-takes-over-2025",
+        "series": 22,
+        "games": 68
+      },
+      {
+        "event": "LTA South - Split 3 2025",
+        "rule": "Riot extended Fearless Draft to regional leagues from Split 2 for the rest of 2025.",
+        "sourceUrl": "https://lolesports.com/news/fearless-draft-takes-over-2025",
+        "series": 22,
+        "games": 67
+      },
+      {
+        "event": "LTA Cross-Conference - Regional Championship 2025",
+        "rule": "Riot extended Fearless Draft to regional leagues from Split 2 for the rest of 2025.",
+        "sourceUrl": "https://lolesports.com/news/fearless-draft-takes-over-2025",
+        "series": 6,
+        "games": 22
+      },
+      {
+        "event": "LCS - Split 1 2026",
+        "rule": "Riot's LCS Lock-In announcement specifies a modern Fearless format for Split 1.",
+        "sourceUrl": "https://lolesports.com/news/lcs-2026-updates",
+        "series": 20,
+        "games": 58
+      },
+      {
+        "event": "LCS - Promotion 2026",
+        "rule": "Riot specifies Full Fearless for all best-of-five Promotion Tournament matches.",
+        "sourceUrl": "https://lolesports.com/en-US/news/lcs-promotion-tournament-wsci",
+        "series": 7,
+        "games": 23
+      }
+    ],
+    "exclusions": {
+      "unverifiedEvents": [
+        "LCS - Split 2 2026",
+        "LCS - Split 3 2026",
+        "LEC - LEC Versus 2026",
+        "LEC - Spring 2026"
+      ],
+      "singleGameSeries": 62,
+      "stageFilteredSeries": 45,
+      "repeatedPickSeries": 0
+    }
+  },
+  "baselines": {
+    "opponentMostFrequent": {
+      "n": 11988,
+      "top1": {
+        "hits": 1817,
+        "hitRatePct": 15.16,
+        "ci95Pct": [
+          14.53,
+          15.81
+        ]
+      },
+      "top3": {
+        "hits": 4388,
+        "hitRatePct": 36.6,
+        "ci95Pct": [
+          35.75,
+          37.47
+        ]
+      }
+    },
+    "randomFromRemainingPool": {
+      "n": 11988,
+      "top1ExpectedHitRatePct": 0.84,
+      "top3ExpectedHitRatePct": 2.52,
+      "note": "Expected rate from previously observed champion IDs not already picked in the current series; not a patch-specific legal draft pool."
+    },
+    "highestSmoothedWinRate": {
+      "n": 11988,
+      "top1": {
+        "hits": 1334,
+        "hitRatePct": 11.13,
+        "ci95Pct": [
+          10.58,
+          11.7
+        ]
+      },
+      "top3": {
+        "hits": 3524,
+        "hitRatePct": 29.4,
+        "ci95Pct": [
+          28.59,
+          30.22
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Player-pick history baselines only; this does not evaluate CHECKMATE recommendations.",
+    "Exploratory player-history baselines, not product recommendation validation. Start-time ordering cannot exclude overlap between different series because metadata lacks game end timestamps. Wilson intervals treat picks as independent and do not account for clustering by series/player.",
+    "The random pool contains only champion IDs seen in earlier games, minus current-series Fearless picks; it is not a patch-specific legal pool."
+  ]
+}

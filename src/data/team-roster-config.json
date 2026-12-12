@@ -1,0 +1,275 @@
+{
+  "note": "Team identity, current roster and role mapping are public knowledge entered by hand. scenarioAssumptions are uncalibrated inputs for the illustrative early-game scenario only; they are NOT GRID measurements.",
+  "teams": [
+    {
+      "id": "47351",
+      "name": "Cloud9 Kia",
+      "acronym": "C9",
+      "region": "LCS",
+      "accentColor": "#1fb5f2",
+      "gridSeriesSampleIds": [
+        "3000374",
+        "3000378",
+        "3000372",
+        "2980509",
+        "2964606"
+      ],
+      "roster": {
+        "TOP": {
+          "id": "22956",
+          "handle": "Thanatos"
+        },
+        "JNG": {
+          "id": "24165",
+          "handle": "Blaber"
+        },
+        "MID": {
+          "id": "21565",
+          "handle": "Loki"
+        },
+        "BOT": {
+          "id": "23468",
+          "handle": "Tactical"
+        },
+        "SUP": {
+          "id": "24843",
+          "handle": "Vulcan"
+        }
+      },
+      "scenarioAssumptions": {
+        "earlyAggressionIndex": 84,
+        "laneSwapRate": 0.28,
+        "voidgrubRate": 43.7,
+        "firstDragonRate": 68.9,
+        "firstBloodRate": 60,
+        "avgGameDurationMin": 31.2,
+        "panicFallbackStyle": "COMFORT_ENGAGE"
+      }
+    },
+    {
+      "id": "47363",
+      "name": "Team Liquid Alienware",
+      "acronym": "TL",
+      "region": "LCS",
+      "accentColor": "#38BDF8",
+      "gridSeriesSampleIds": [
+        "3000374",
+        "2964589",
+        "2958260",
+        "2958259",
+        "2958255"
+      ],
+      "roster": {
+        "TOP": {
+          "id": "23325",
+          "handle": "Morgan"
+        },
+        "JNG": {
+          "id": "23109",
+          "handle": "Josedeodo"
+        },
+        "MID": {
+          "id": "23783",
+          "handle": "Quid"
+        },
+        "BOT": {
+          "id": "21655",
+          "handle": "Yeon"
+        },
+        "SUP": {
+          "id": "24153",
+          "handle": "CoreJJ"
+        }
+      },
+      "scenarioAssumptions": {
+        "earlyAggressionIndex": 74,
+        "laneSwapRate": 0.54,
+        "voidgrubRate": 40.7,
+        "firstDragonRate": 41.9,
+        "firstBloodRate": 48.4,
+        "avgGameDurationMin": 32.4,
+        "panicFallbackStyle": "SAFE_SCALING"
+      }
+    },
+    {
+      "id": "340",
+      "name": "FlyQuest",
+      "acronym": "FLY",
+      "region": "LCS",
+      "accentColor": "#10B981",
+      "gridSeriesSampleIds": [
+        "2964606",
+        "2958255",
+        "2953535",
+        "2953533",
+        "2911132"
+      ],
+      "roster": {
+        "TOP": {
+          "id": "29034",
+          "handle": "Gakgos"
+        },
+        "JNG": {
+          "id": "23645",
+          "handle": "Gryffinn"
+        },
+        "MID": {
+          "id": "24908",
+          "handle": "Quad"
+        },
+        "BOT": {
+          "id": "26927",
+          "handle": "Massu"
+        },
+        "SUP": {
+          "id": "20374",
+          "handle": "Cryogen"
+        }
+      },
+      "scenarioAssumptions": {
+        "earlyAggressionIndex": 78,
+        "laneSwapRate": 0.38,
+        "voidgrubRate": 51.1,
+        "firstDragonRate": 53.3,
+        "firstBloodRate": 43.3,
+        "avgGameDurationMin": 32,
+        "panicFallbackStyle": "FLEX_CHEESE"
+      }
+    },
+    {
+      "id": "47380",
+      "name": "G2 Esports",
+      "acronym": "G2",
+      "region": "LEC",
+      "accentColor": "#FACC15",
+      "gridSeriesSampleIds": [
+        "2950569",
+        "2950561",
+        "2949975",
+        "2914495",
+        "2914491"
+      ],
+      "roster": {
+        "TOP": {
+          "id": "22523",
+          "handle": "BrokenBlade"
+        },
+        "JNG": {
+          "id": "25847",
+          "handle": "SkewMond"
+        },
+        "MID": {
+          "id": "21238",
+          "handle": "Caps"
+        },
+        "BOT": {
+          "id": "22953",
+          "handle": "Hans Sama"
+        },
+        "SUP": {
+          "id": "22767",
+          "handle": "Labrov"
+        }
+      },
+      "scenarioAssumptions": {
+        "earlyAggressionIndex": 86,
+        "laneSwapRate": 0.46,
+        "voidgrubRate": 54.5,
+        "firstDragonRate": 46.7,
+        "firstBloodRate": 50,
+        "avgGameDurationMin": 30.1,
+        "panicFallbackStyle": "FLEX_CHEESE"
+      }
+    },
+    {
+      "id": "47494",
+      "name": "T1",
+      "acronym": "T1",
+      "region": "LCK",
+      "accentColor": "#F43F5E",
+      "gridSeriesSampleIds": [
+        "2847265",
+        "2847263",
+        "2847259",
+        "2847257",
+        "2821020"
+      ],
+      "roster": {
+        "TOP": {
+          "id": "20728",
+          "handle": "Doran"
+        },
+        "JNG": {
+          "id": "21690",
+          "handle": "Oner"
+        },
+        "MID": {
+          "id": "20763",
+          "handle": "Faker"
+        },
+        "BOT": {
+          "id": "24427",
+          "handle": "Gumayusi"
+        },
+        "SUP": {
+          "id": "26121",
+          "handle": "Keria"
+        }
+      },
+      "scenarioAssumptions": {
+        "earlyAggressionIndex": 90,
+        "laneSwapRate": 0.31,
+        "voidgrubRate": 42.7,
+        "firstDragonRate": 59.4,
+        "firstBloodRate": 43.8,
+        "avgGameDurationMin": 29.8,
+        "panicFallbackStyle": "COMFORT_ENGAGE"
+      }
+    },
+    {
+      "id": "47558",
+      "name": "Gen.G Esports",
+      "acronym": "GEN",
+      "region": "LCK",
+      "accentColor": "#EAB308",
+      "gridSeriesSampleIds": [
+        "2847267",
+        "2847266",
+        "2847265",
+        "2847260",
+        "2821020"
+      ],
+      "roster": {
+        "TOP": {
+          "id": "21335",
+          "handle": "Kiin"
+        },
+        "JNG": {
+          "id": "21233",
+          "handle": "Canyon"
+        },
+        "MID": {
+          "id": "22958",
+          "handle": "Chovy"
+        },
+        "BOT": {
+          "id": "22090",
+          "handle": "Ruler"
+        },
+        "SUP": {
+          "id": "22132",
+          "handle": "Duro"
+        }
+      },
+      "scenarioAssumptions": {
+        "earlyAggressionIndex": 88,
+        "laneSwapRate": 0.35,
+        "voidgrubRate": 54.8,
+        "firstDragonRate": 48.4,
+        "firstBloodRate": 51.6,
+        "avgGameDurationMin": 29.4,
+        "panicFallbackStyle": "SAFE_SCALING"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "source": "GRID meta/games.csv and meta/rosters.csv",
+  "generatedAt": "2026-12-11T11:20:35.817Z",
+  "asOf": "2026-09-27T22:30:11.955Z",
+  "targetSeriesId": "3000374",
+  "seriesIdRange": {
+    "first": "2748702",
+    "last": "3000374"
+  },
+  "coverage": {
+    "validGames": 1669,
+    "validSeries": 720
+  },
+  "dateWindow": {
+    "firstStartedAt": "2025-01-15T08:09:43.120Z",
+    "lastStartedAt": "2026-09-27T21:49:30.986Z"
+  },
+  "filters": [
+    "game.title=lol",
+    "game.finished=true",
+    "game.session_valid=true",
+    "roster.participation_status=active and roster matches an accepted game session",
+    "started_at < asOf (exclusive)",
+    "other series must start before the asOf UTC date; target-series games must still start before asOf",
+    "deduplicate by series_id, game_id and session",
+    "exclude invalid duplicate session 2 for series 2885343 via session_valid=false",
+    "exclude rolled-back game starts: final GRID meta/games.csv lists only games actually played"
+  ],
+  "sourceNotes": [
+    "GRID meta/games.csv lists final games actually played; rolled-back game starts are omitted (GRID data README)."
+  ]
+}

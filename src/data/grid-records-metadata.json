@@ -1,0 +1,264 @@
+{
+  "source": "GRID meta/games.csv",
+  "generatedAt": "2026-12-11T11:02:18.098Z",
+  "asOf": "2026-09-27T22:30:11.955Z",
+  "throughDate": "2026-09-27",
+  "targetSeriesId": "3000374",
+  "gamesAnalyzed": 1669,
+  "seriesAnalyzed": 720,
+  "dateWindow": {
+    "firstStartedAt": "2025-01-15T08:09:43.120Z",
+    "lastStartedAt": "2026-09-27T21:49:30.986Z"
+  },
+  "filters": [
+    "title=lol",
+    "finished=true",
+    "session_valid=true",
+    "winner_team_id matches a participating team",
+    "started_at < asOf",
+    "exclude other series on the asOf UTC date",
+    "deduplicate by series_id, game_id and session"
+  ],
+  "teams": {
+    "106": {
+      "name": "Rogue",
+      "games": 29,
+      "wins": 6,
+      "losses": 23
+    },
+    "340": {
+      "name": "FlyQuest",
+      "games": 113,
+      "wins": 75,
+      "losses": 38
+    },
+    "353": {
+      "name": "SK Gaming",
+      "games": 66,
+      "wins": 17,
+      "losses": 49
+    },
+    "406": {
+      "name": "Hanwha Life Esports",
+      "games": 113,
+      "wins": 71,
+      "losses": 42
+    },
+    "407": {
+      "name": "KT Rolster",
+      "games": 109,
+      "wins": 53,
+      "losses": 56
+    },
+    "3389": {
+      "name": "Pain Gaming",
+      "games": 62,
+      "wins": 33,
+      "losses": 29
+    },
+    "3483": {
+      "name": "DN FREECS",
+      "games": 88,
+      "wins": 21,
+      "losses": 67
+    },
+    "4035": {
+      "name": "BNK FearX",
+      "games": 102,
+      "wins": 44,
+      "losses": 58
+    },
+    "47351": {
+      "name": "Cloud9 Kia",
+      "games": 137,
+      "wins": 89,
+      "losses": 48
+    },
+    "47363": {
+      "name": "Team Liquid Honda",
+      "games": 112,
+      "wins": 63,
+      "losses": 49
+    },
+    "47370": {
+      "name": "Team Vitality",
+      "games": 98,
+      "wins": 50,
+      "losses": 48
+    },
+    "47376": {
+      "name": "Fnatic",
+      "games": 116,
+      "wins": 65,
+      "losses": 51
+    },
+    "47380": {
+      "name": "G2 Esports",
+      "games": 117,
+      "wins": 81,
+      "losses": 36
+    },
+    "47389": {
+      "name": "FURIA",
+      "games": 54,
+      "wins": 30,
+      "losses": 24
+    },
+    "47435": {
+      "name": "Team Heretics",
+      "games": 86,
+      "wins": 28,
+      "losses": 58
+    },
+    "47494": {
+      "name": "T1",
+      "games": 108,
+      "wins": 69,
+      "losses": 39
+    },
+    "47497": {
+      "name": "100 Thieves",
+      "games": 69,
+      "wins": 40,
+      "losses": 29
+    },
+    "47499": {
+      "name": "Dignitas",
+      "games": 66,
+      "wins": 16,
+      "losses": 50
+    },
+    "47558": {
+      "name": "Gen.G Esports",
+      "games": 115,
+      "wins": 86,
+      "losses": 29
+    },
+    "47619": {
+      "name": "Movistar KOI",
+      "games": 131,
+      "wins": 75,
+      "losses": 56
+    },
+    "47757": {
+      "name": "Leviatán Esports",
+      "games": 39,
+      "wins": 15,
+      "losses": 24
+    },
+    "47960": {
+      "name": "LOUD",
+      "games": 57,
+      "wins": 30,
+      "losses": 27
+    },
+    "47961": {
+      "name": "DRX",
+      "games": 95,
+      "wins": 38,
+      "losses": 57
+    },
+    "48007": {
+      "name": "Karmine Corp Blue",
+      "games": 11,
+      "wins": 2,
+      "losses": 9
+    },
+    "48070": {
+      "name": "Fluxo",
+      "games": 30,
+      "wins": 4,
+      "losses": 26
+    },
+    "48173": {
+      "name": "Vivo Keyd Stars",
+      "games": 62,
+      "wins": 34,
+      "losses": 28
+    },
+    "48179": {
+      "name": "Dplus KIA",
+      "games": 129,
+      "wins": 71,
+      "losses": 58
+    },
+    "52416": {
+      "name": "Disguised",
+      "games": 72,
+      "wins": 22,
+      "losses": 50
+    },
+    "52573": {
+      "name": "RED Kalunga",
+      "games": 63,
+      "wins": 32,
+      "losses": 31
+    },
+    "52661": {
+      "name": "Team BDS",
+      "games": 80,
+      "wins": 28,
+      "losses": 52
+    },
+    "52747": {
+      "name": "NONGSHIM RED FORCE",
+      "games": 115,
+      "wins": 45,
+      "losses": 70
+    },
+    "52817": {
+      "name": "OKSavingsBank BRION",
+      "games": 96,
+      "wins": 37,
+      "losses": 59
+    },
+    "53073": {
+      "name": "Shopify Rebellion",
+      "games": 93,
+      "wins": 32,
+      "losses": 61
+    },
+    "53165": {
+      "name": "Karmine Corp",
+      "games": 160,
+      "wins": 103,
+      "losses": 57
+    },
+    "53168": {
+      "name": "GIANTX",
+      "games": 104,
+      "wins": 49,
+      "losses": 55
+    },
+    "54198": {
+      "name": "LYON",
+      "games": 90,
+      "wins": 50,
+      "losses": 40
+    },
+    "54284": {
+      "name": "Isurus Estral",
+      "games": 50,
+      "wins": 23,
+      "losses": 27
+    },
+    "54398": {
+      "name": "Los Ratones",
+      "games": 11,
+      "wins": 5,
+      "losses": 6
+    },
+    "55749": {
+      "name": "Natus Vincere",
+      "games": 47,
+      "wins": 19,
+      "losses": 28
+    },
+    "56389": {
+      "name": "Sentinels",
+      "games": 43,
+      "wins": 18,
+      "losses": 25
+    }
+  }
+}

@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/*
+  Palette: one neutral graphite family, three accents with fixed meanings.
+  cyan  = Cloud9 (you)
+  coral = opponent / threat
+  gold  = the decision you need to make right now
+*/
+:root {
+  color-scheme: dark;
+  --canvas: #151a1c;
+  --surface: #1d2426;
+  --surface-2: #283133;
+  --ink: #f1f3ed;
+  --muted: #abb6b6;
+  --line: #354143;
+  --control-line: #677c7d;
+  --draft: #192123;
+  --draft-2: #242e30;
+  --draft-line: #2a323a;
+  --c9: #1fb5f2;
+  --c9-ink: #5fcbf6;
+  --opponent: #ec6a62;
+  --warning: #f4e8b6;
+  --recommendation-fill: #f4e8b6;
+  --success: #79bd83;
+  --info: #7ba7c2;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-draft: var(--draft);
+  --color-draft-2: var(--draft-2);
+  --color-draft-line: var(--draft-line);
+  --color-c9: var(--c9);
+  --color-c9-ink: var(--c9-ink);
+  --color-opponent: var(--opponent);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-info: var(--info);
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: "Avenir Next", "Century Gothic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #333c45;
+  border-radius: 6px;
+}
+
+/* Coaching controls remain readable on every graphite surface. */
+button:not(:disabled), input, select { border-color: var(--control-line); }
+button:not(:disabled) { transition: background-color 120ms ease; }
+button:not(:disabled):hover { filter: brightness(0.97); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Follow OS changes automatically unless the user selects an explicit theme. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+  color-scheme: light;
+  --canvas: #edf3f3;
+  --surface: #ffffff;
+  --surface-2: #edf2f1;
+  --ink: #222222;
+  --muted: #63706e;
+  --line: #dfe7e4;
+  --control-line: #94a29e;
+  --draft: #f7f9f6;
+  --draft-2: #edf2f1;
+  --draft-line: #d7e1dd;
+  --c9: #0075a8;
+  --c9-ink: #006b99;
+  --opponent: #a73e46;
+  --success: #357744;
+  --info: #365f7a;
+  --warning: #a66b08;
+  --recommendation-fill: #dcae4c;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #edf3f3;
+  --surface: #ffffff;
+  --surface-2: #edf2f1;
+  --ink: #222222;
+  --muted: #63706e;
+  --line: #dfe7e4;
+  --control-line: #94a29e;
+  --draft: #f7f9f6;
+  --draft-2: #edf2f1;
+  --draft-line: #d7e1dd;
+  --c9: #0075a8;
+  --c9-ink: #006b99;
+  --opponent: #a73e46;
+  --success: #357744;
+  --info: #365f7a;
+  --warning: #a66b08;
+  --recommendation-fill: #dcae4c;
+}
+
+/* Soft editorial surfaces inspired by the visual reference. */
+body { letter-spacing: -0.015em; }
+.workspace-shell > header { background: var(--surface); border-bottom-color: var(--line); }
+.workspace-main { padding-top: 14px; padding-bottom: 28px; }
+.workspace-main > section { scroll-margin-top: 20px; }
+.workspace-main :is(section, aside).bg-surface { border-radius: 10px; }
+.workspace-main :is(section, aside).bg-draft { border-radius: 10px; }
+.workspace-main h2 { letter-spacing: -0.03em; }
+.workspace-main button, .workspace-shell header button,
+.workspace-shell select, .workspace-main input:not([type="range"]) { border-radius: 7px; }
+.workspace-main button { transition: background-color 140ms ease, border-color 140ms ease; }
+.coach-call { background: color-mix(in srgb, var(--warning) 8%, var(--surface)); }
+.coach-call > div:first-child { padding: 12px 14px; }
+.coach-call > div:nth-child(2) { padding: 12px 14px; }
+.coach-call .text-warning { color: var(--warning); }
+.coach-call button.bg-warning { background: var(--recommendation-fill); color: #241b08; border-color: transparent; box-shadow: 0 4px 12px rgb(120 77 6 / 14%); }
+.workspace-main .border-line { border-color: var(--line); }
+@media (min-width: 1024px) {
+  .workspace-main { padding-left: 28px; padding-right: 28px; }
+}
+
+/* The full-width champion tray keeps draft controls compact. */
+.champion-grid {
+  padding: 8px 6px 10px;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+/* Raised champion cards, independent of the surrounding panel layout. */
+.workspace-main .champion-tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--ink) 8%, transparent), 0 6px 12px rgb(0 0 0 / 5%);
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+.champion-tile:not(:disabled):is(:hover, :focus-visible) {
+  transform: translateY(-3px);
+  border-color: var(--c9);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--c9) 14%, transparent), 0 10px 18px rgb(0 0 0 / 9%);
+}
+.champion-tile:disabled { box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .champion-tile:not(:disabled):is(:hover, :focus-visible) { transform: none; }
+}
