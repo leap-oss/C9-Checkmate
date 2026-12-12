@@ -115,6 +115,7 @@ export function RecordedDraftReplay({
     return (
       <section
         aria-label="Recorded draft replay"
+        data-tour="draft-replay"
         className="border-b border-line p-4 text-xs text-muted"
       >
         Loading recorded draft…
@@ -126,6 +127,7 @@ export function RecordedDraftReplay({
     return (
       <section
         aria-label="Recorded draft replay"
+        data-tour="draft-replay"
         className="border-b border-line p-4 flex flex-wrap items-center justify-between gap-2"
       >
         <div>
@@ -147,6 +149,7 @@ export function RecordedDraftReplay({
   return (
     <section
       aria-label="Recorded draft replay"
+      data-tour="draft-replay"
       className="border-b border-line p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">

@@ -28,6 +28,7 @@ import { NormalizedGridTelemetrySummary } from "@/engine/grid-normalizer";
 import { ChampionAvatar } from "@/components/common/ChampionAvatar";
 import { TeamEmblem } from "@/components/common/TeamEmblem";
 import { DraftGlossary } from "@/components/common/DraftGlossary";
+import { GuideTour } from "@/components/common/GuideTour";
 import { RiftMacroCanvas } from "@/components/rift/RiftMacroCanvas";
 import { DominoStarvationPanel } from "@/components/domino/DominoStarvationPanel";
 import { BacktestSummaryPanel } from "@/components/draft/BacktestSummaryPanel";
@@ -44,6 +45,7 @@ import {
   Redo2,
   AlertCircle,
   Check,
+  CircleHelp,
   Clock,
   Lock,
   Search,
@@ -129,6 +131,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
   const [roleFilter, setRoleFilter] = useState<Role | "ALL">("ALL");
   const [searchQuery, setSearchQuery] = useState("");
   const [gridOpen, setGridOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [gridTelemetry, setGridTelemetry] =
     useState<NormalizedGridTelemetrySummary | null>(null);
   const [gridStatus, setGridStatus] = useState<
@@ -154,6 +157,25 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
     void restoreDraft();
     return () => { cancelled = true; };
   }, [initialPlaybook, loadPlaybookState]);
+
+  // Show the short guide once, on the first visit to a fresh workspace.
+  useEffect(() => {
+    if (initialPlaybook) return;
+    try {
+      if (!localStorage.getItem("c9-checkmate-tour-v1")) setGuideOpen(true);
+    } catch {
+      // Storage unavailable: skip the automatic guide.
+    }
+  }, [initialPlaybook]);
+
+  const closeGuide = () => {
+    setGuideOpen(false);
+    try {
+      localStorage.setItem("c9-checkmate-tour-v1", "seen");
+    } catch {
+      // Storage is optional.
+    }
+  };
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -592,7 +614,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
             </div>
           </div>
 
-          <label className="flex items-center gap-2 text-sm">
+          <label data-tour="opponent" className="flex items-center gap-2 text-sm">
             <span className="sr-only">Opponent</span>
             <span className="text-xs font-semibold text-opponent">VS</span>
             <select
@@ -608,7 +630,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
             </select>
           </label>
 
-          <div className="flex flex-wrap items-center gap-2 text-sm">
+          <div data-tour="series" className="flex flex-wrap items-center gap-2 text-sm">
             <span className="font-bold whitespace-nowrap">Game {currentGameNumber} of 5</span>
             <div
               role="group"
@@ -665,7 +687,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
             )}
           </div>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div data-tour="header-actions" className="ml-auto flex items-center gap-2">
             {hasProgress && (
               <button
                 type="button"
@@ -693,6 +715,15 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
               className="max-w-36 px-3 py-2 rounded-md border border-ink bg-ink text-canvas text-[11px] leading-tight sm:max-w-none sm:text-sm font-bold cursor-pointer hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               Load case study: TL vs C9, Game 4
+            </button>
+            <button
+              type="button"
+              onClick={() => setGuideOpen(true)}
+              aria-label="How to use this app"
+              title="How to use this app"
+              className="p-2 rounded-md border border-line bg-surface-2 hover:bg-line cursor-pointer"
+            >
+              <CircleHelp aria-hidden="true" className="h-4 w-4" />
             </button>
             <details className="relative">
               <summary aria-label="More actions" title="More actions" className="list-none cursor-pointer p-2 rounded-md border border-line bg-surface-2 text-sm font-semibold hover:bg-line [&::-webkit-details-marker]:hidden">
@@ -873,7 +904,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
               </div>
             )}
 
-            <div className="px-4 py-2.5 border-t border-draft-line">
+            <div data-tour="grid" className="px-4 py-2.5 border-t border-draft-line">
               <div className="flex flex-wrap items-center justify-center gap-3 mb-1.5">
                 <div className="flex flex-wrap justify-center gap-1" role="group" aria-label="Role filter">
                   {(["ALL", ...ALL_ROLES] as const).map((r) => (
@@ -967,7 +998,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
               </div>
             </div>
 
-            <div className="px-4 py-2 border-t border-draft-line flex flex-wrap items-center gap-2 text-xs">
+            <div data-tour="actions" className="px-4 py-2 border-t border-draft-line flex flex-wrap items-center gap-2 text-xs">
               <span className="text-muted flex-1 min-w-[160px] truncate">
                 {lastActionToast}
               </span>
@@ -1049,6 +1080,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
             {/* 1. Coach's Call (Recommended Now) — Always above the fold at 1440x900 */}
             <aside
               aria-label="Coach recommendation"
+              data-tour="recommendation"
               className="coach-call bg-surface border border-line border-t-4 border-t-warning rounded-md"
             >
               <div className="p-3 border-b border-line">
@@ -1143,6 +1175,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
             {/* 2. Compact Opponent Read — Fills the right rail naturally without leaving dead gaps */}
             <aside
               aria-label="Opponent read"
+              data-tour="opponent-read"
               className="bg-surface border border-line rounded-md p-3 space-y-2.5"
             >
               <div className="flex items-center gap-2.5 pb-2 border-b border-line">
@@ -1272,7 +1305,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
         </div>
 
         {/* Evidence: Fearless pressure across the series */}
-        <section id="fearless-pressure" className="scroll-mt-4">
+        <section id="fearless-pressure" data-tour="pressure" className="scroll-mt-4">
           <DominoStarvationPanel
             opponentTeam={opponentTeam}
             currentGameNumber={currentGameNumber}
@@ -1283,7 +1316,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
           />
         </section>
 
-        <section id="backtest-summary" className="scroll-mt-4">
+        <section id="backtest-summary" data-tour="backtest" className="scroll-mt-4">
           <BacktestSummaryPanel />
         </section>
 
@@ -1301,6 +1334,12 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
         </section>
         <footer className="border-t border-line py-5 text-xs leading-relaxed text-muted">C9 CHECKMATE was created under Riot Games' Legal Jibber Jabber policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</footer>
       </main>
+
+      <GuideTour
+        open={guideOpen}
+        onClose={closeGuide}
+        onLoadCaseStudy={loadJudgeGame4DemoScenario}
+      />
 
       <LiveGridInspectorModal
         isOpen={gridOpen}

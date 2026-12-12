@@ -402,7 +402,7 @@ export function RiftMacroCanvas({
 
   return (
     <div className="bg-surface border border-line rounded-md">
-      <div className="px-4 py-3 border-b border-line flex flex-wrap items-center justify-between gap-3">
+      <div data-tour="map-header" className="px-4 py-3 border-b border-line flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="text-xs font-semibold text-muted flex items-center gap-2">
             {usingRealGrid ? (
@@ -1039,7 +1039,7 @@ export function RiftMacroCanvas({
 
         {/* RIGHT: CLICKABLE KILL & OBJECTIVE RECAP LOG + STRATEGIC PLAN */}
         <div className="xl:col-span-6 space-y-4">
-          <div className="border border-line rounded-md overflow-hidden">
+          <div data-tour="event-feed" className="border border-line rounded-md overflow-hidden">
             <div className="px-3.5 py-2.5 bg-surface-2 border-b border-line flex items-center justify-between">
               <span className="text-sm font-bold">
                 {usingRealGrid
