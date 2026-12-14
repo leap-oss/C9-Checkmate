@@ -601,7 +601,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
       {/* Header: context bar with one primary action */}
       <header className="bg-surface border-b border-line">
         <div className="max-w-[1500px] mx-auto px-4 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <div className="flex items-center gap-2.5">
+          <div className="order-1 flex items-center gap-2.5 sm:order-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.png" alt="" className="w-8 h-8" />
             <div>
@@ -614,13 +614,13 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
             </div>
           </div>
 
-          <label data-tour="opponent" className="flex items-center gap-2 text-sm">
+          <label data-tour="opponent" className="order-3 flex w-full items-center gap-2 text-sm sm:order-none sm:w-auto">
             <span className="sr-only">Opponent</span>
             <span className="text-xs font-semibold text-opponent">VS</span>
             <select
               value={opponentTeamId}
               onChange={(e) => setOpponentTeam(e.target.value)}
-              className="border border-line bg-surface-2 rounded-md px-2 py-1.5 text-sm font-semibold"
+              className="min-w-0 flex-1 border border-line bg-surface-2 rounded-md px-2 py-1.5 text-sm font-semibold sm:flex-none"
             >
               {OPPONENT_PRO_TEAMS.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -630,8 +630,8 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
             </select>
           </label>
 
-          <div data-tour="series" className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="font-bold whitespace-nowrap">Game {currentGameNumber} of 5</span>
+          <div data-tour="series" className="order-4 flex w-full items-center gap-2 text-sm sm:order-none sm:w-auto sm:flex-wrap">
+            <span className="shrink-0 font-bold whitespace-nowrap">Game {currentGameNumber} of 5</span>
             <div
               role="group"
               aria-label="Cloud9 side"
@@ -657,9 +657,10 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
               type="button"
               aria-pressed={manualOpponent}
               onClick={() => setManualOpponent(!manualOpponent)}
-              className="px-2.5 py-1 rounded-md border border-line bg-surface-2 text-xs font-semibold whitespace-nowrap text-ink hover:bg-line cursor-pointer"
+              className="ml-auto px-2.5 py-1 rounded-md border border-line bg-surface-2 text-xs font-semibold whitespace-nowrap text-ink hover:bg-line cursor-pointer sm:ml-0"
             >
-              {manualOpponent ? "Manual opponent" : "Simulate opponent"}
+              <span className="sm:hidden">{manualOpponent ? "Manual" : "Simulate"}</span>
+              <span className="hidden sm:inline">{manualOpponent ? "Manual opponent" : "Simulate opponent"}</span>
             </button>
           </div>
 
@@ -687,24 +688,26 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
             )}
           </div>
 
-          <div data-tour="header-actions" className="ml-auto flex items-center gap-2">
+          <div data-tour="header-actions" className="order-2 ml-auto flex items-center gap-1.5 sm:order-none sm:gap-2">
             {hasProgress && (
               <button
                 type="button"
                 onClick={sharePlaybook}
                 disabled={shareLoading}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-line bg-surface-2 text-sm font-semibold hover:bg-line cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 p-2 sm:px-3 rounded-md border border-line bg-surface-2 text-sm font-semibold hover:bg-line cursor-pointer disabled:opacity-60"
               >
                 {sharedUrl ? (
                   <Check className="w-4 h-4 text-success" />
                 ) : (
                   <Share2 className="w-4 h-4" />
                 )}
-                {shareLoading
-                  ? "Saving…"
-                  : sharedUrl
-                  ? "Link copied"
-                  : "Share"}
+                <span className="sr-only sm:not-sr-only">
+                  {shareLoading
+                    ? "Saving…"
+                    : sharedUrl
+                    ? "Link copied"
+                    : "Share"}
+                </span>
               </button>
             )}
             <button
@@ -712,7 +715,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
               onClick={loadJudgeGame4DemoScenario}
               aria-label="Load case study: TL vs C9, Game 4"
               title="Load historical LCS series #3000374 at Game 4, with champions from Games 1–3 locked"
-              className="max-w-36 px-3 py-2 rounded-md border border-ink bg-ink text-canvas text-[11px] leading-tight sm:max-w-none sm:text-sm font-bold cursor-pointer hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className="hidden sm:block px-3 py-2 rounded-md border border-ink bg-ink text-canvas text-sm font-bold cursor-pointer hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               Load case study: TL vs C9, Game 4
             </button>
@@ -730,6 +733,16 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
                 <MoreHorizontal aria-hidden="true" className="h-4 w-4" />
               </summary>
               <div className="absolute right-0 mt-1 w-56 bg-surface border border-line rounded-md shadow-md z-20 p-1">
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.currentTarget.closest("details")?.removeAttribute("open");
+                    loadJudgeGame4DemoScenario();
+                  }}
+                  className="w-full text-left px-3 py-2 text-sm font-semibold rounded hover:bg-line cursor-pointer sm:hidden"
+                >
+                  Load case study: TL vs C9, Game 4
+                </button>
                 <button
                   type="button"
                   onClick={() => setGridOpen(true)}

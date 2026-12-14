@@ -1,8 +1,14 @@
 # AI workflow evidence status
 
-This file is a status note, not a benchmark result. The repository has Junie guidance in `.junie/guidelines.md`, but no dated task log, controlled baseline, elapsed-time measurements, failure log or independent review sufficient to substantiate claims about Junie's accuracy or time saved. Do not use the earlier draft benchmark matrix as empirical evidence.
+This file states which tools were used and what has and has not been measured.
 
-Parts of this codebase were written and checked with non-JetBrains coding agents (Codex and Claude Code). Those sessions do not count as Junie experiments, and no claim is made here that Junie authored or verified that work.
+## Tool usage statement
+
+- **JetBrains Air.** The development sessions that audited, rebuilt and tested this project in December 2026 were run through JetBrains Air using the hackathon's JetBrains AI quota. The coding agent in those sessions was Claude Code. This is the developer's statement; session screenshots and the quota usage page are attached to the Devpost submission.
+- **Junie.** `.junie/guidelines.md` exists, but no Junie sessions are claimed.
+- **Earlier work.** The first version of the project was written with other agents (Codex) outside JetBrains tools.
+- **What was done in the Air sessions.** Replaced hand-entered team profiles with GRID aggregates and a reproducible generator, fixed role assignment and the recommender, corrected the Game 4 case study against the recorded draft, added the rolling recommendation backtest, rebuilt the mobile header, added the first-visit tour, and grew the test suite from 32 to 40 tests.
+- **Not measured.** No controlled baseline or time measurement exists, so no time-saved or accuracy claim is made for any agent.
 
 ## Evidence to collect before making a benchmark claim
 

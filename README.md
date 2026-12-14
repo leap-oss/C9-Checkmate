@@ -86,7 +86,7 @@ Project structure: draft rules and scoring in `src/engine/`, data in `src/data/`
 
 ## JetBrains tools
 
-Project guidance for Junie lives in [.junie/guidelines.md](./.junie/guidelines.md). The status of AI workflow evidence is recorded in [docs/ai-agent-benchmark.md](./docs/ai-agent-benchmark.md).
+The December 2026 rebuild (GRID-backed profiles, recommender fixes, backtest, mobile layout, guided tour) was developed in sessions run through **JetBrains Air**. Details and limits, including that no time savings are claimed, are in [docs/ai-agent-benchmark.md](./docs/ai-agent-benchmark.md). Project guidance for agents lives in [.junie/guidelines.md](./.junie/guidelines.md).
 
 ## License and attribution
 

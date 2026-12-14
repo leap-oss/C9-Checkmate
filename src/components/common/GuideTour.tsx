@@ -67,7 +67,7 @@ const STEPS: TourStep[] = [
   {
     target: "header-actions",
     title: "Share or try a real series",
-    body: "Share copies a link to your series. The case study loads a real playoff series, Team Liquid vs Cloud9, at Game 4 with Games 1 to 3 locked, so you can try a realistic draft straight away.",
+    body: "Share copies a link to your series. The case study (in the ⋯ menu on small screens) loads a real playoff series, Team Liquid vs Cloud9, at Game 4 with Games 1 to 3 locked, so you can try a realistic draft straight away.",
   },
 ];
 
