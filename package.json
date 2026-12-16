@@ -17,7 +17,8 @@
     "profiles:grid": "node scripts/build-team-profiles.mjs",
     "backtest:recs": "esbuild scripts/backtest-recommendations.ts --bundle --platform=node --format=esm --packages=external --external:./grid-backtest.mjs --external:./build-team-profiles.mjs --external:./build-draft-records.mjs --alias:@=./src --outfile=scripts/.backtest-recs.bundle.mjs --log-level=warning && node scripts/.backtest-recs.bundle.mjs",
     "db:generate": "drizzle-kit generate",
-    "db:push": "drizzle-kit push"
+    "db:push": "drizzle-kit push",
+    "replays:bake": "node scripts/bake-replays.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^0.10.4",

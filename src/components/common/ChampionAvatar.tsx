@@ -12,7 +12,7 @@ interface ChampionAvatarProps {
 }
 
 const SIZE_MAP = {
-  xs: "w-7 h-7 text-[10px]",
+  xs: "w-7 h-7 text-xs",
   sm: "w-10 h-10 text-xs",
   md: "w-12 h-12 text-sm",
   lg: "w-14 h-14 text-base",

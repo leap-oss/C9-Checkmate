@@ -67,7 +67,7 @@ export function DominoStarvationPanel({
               ? `Records: ${record.wins}–${record.losses} from GRID through ${throughDate} (n=${record.games} games).`
               : `No GRID match record is available for ${opponentTeam.name} in this snapshot.`}
             {record && (
-              <span className="inline-flex rounded border border-line px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wide text-ink">
+              <span className="inline-flex rounded border border-line px-1.5 py-0.5 font-mono text-xs font-bold tracking-wide text-ink">
                 AGGREGATE
               </span>
             )}

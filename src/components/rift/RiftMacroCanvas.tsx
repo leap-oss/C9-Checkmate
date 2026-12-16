@@ -17,6 +17,8 @@ import {
   MatchRecapTimeline,
   sampleRecapAtSecond,
 } from "@/engine/match-recap-sim";
+import { loadBakedReplay, loadBakedSeries } from "@/lib/baked-replay";
+import { ReplaySelector } from "@/components/rift/ReplaySelector";
 import type {
   RealGridGameReplayPayload,
   RealGridSeriesListItem,
@@ -96,7 +98,7 @@ function MiniChampImg({
   if (failed) {
     return (
       <span
-        className={`inline-flex items-center justify-center bg-draft-2 text-[10px] font-extrabold text-stone-200 ${className}`}
+        className={`inline-flex items-center justify-center bg-draft-2 text-xs font-extrabold text-stone-200 ${className}`}
       >
         {championId.slice(0, 2).toUpperCase()}
       </span>
@@ -133,6 +135,7 @@ export function RiftMacroCanvas({
     "REAL_GRID"
   );
   const [gridAvailable, setGridAvailable] = useState<boolean>(false);
+  const [bakedStepSec, setBakedStepSec] = useState<number | null>(null); // set when the hosted, downsampled replays are in use
   const [seriesList, setSeriesList] = useState<RealGridSeriesListItem[]>([]);
   const [selectedSeriesId, setSelectedSeriesId] = useState<string>("");
   const [selectedGameNumber, setSelectedGameNumber] = useState<number>(1);
@@ -165,11 +168,15 @@ export function RiftMacroCanvas({
           series?: RealGridSeriesListItem[];
         };
         if (cancelled) return;
-        if (res.ok && json.available && json.series && json.series.length > 0) {
+        let series = res.ok && json.available ? json.series ?? [] : [];
+        const local = series.length > 0;
+        if (!local) series = await loadBakedSeries(opponentTeam.id, 18);
+        if (cancelled) return;
+        if (series.length > 0) {
           setGridAvailable(true);
-          setSeriesList(json.series);
-          const preferred =
-            json.series.find((s) => s.isHeadToHead) ?? json.series[0];
+          setBakedStepSec(local ? null : 6);
+          setSeriesList(series);
+          const preferred = series.find((s) => s.isHeadToHead) ?? series[0];
           setSelectedSeriesId(preferred.seriesId);
           setSelectedGameNumber(preferred.games[0]?.gameNumber ?? 1);
         } else {
@@ -201,6 +208,11 @@ export function RiftMacroCanvas({
 
     (async () => {
       try {
+        if (bakedStepSec) {
+          const baked = await loadBakedReplay(selectedSeriesId, selectedGameNumber);
+          if (!cancelled) setRealReplay(baked);
+          return;
+        }
         const res = await fetch(
           `/api/grid/replay?seriesId=${encodeURIComponent(
             selectedSeriesId
@@ -226,7 +238,7 @@ export function RiftMacroCanvas({
     return () => {
       cancelled = true;
     };
-  }, [recapMode, gridAvailable, selectedSeriesId, selectedGameNumber]);
+  }, [recapMode, gridAvailable, selectedSeriesId, selectedGameNumber, bakedStepSec]);
 
   const activeSeriesMeta = useMemo(
     () => seriesList.find((s) => s.seriesId === selectedSeriesId) ?? null,
@@ -407,12 +419,16 @@ export function RiftMacroCanvas({
           <div className="text-xs font-semibold text-muted flex items-center gap-2">
             {usingRealGrid ? (
               <>
-                <span className="inline-block w-2 h-2 rounded-full bg-success" />
                 <span>
-                  LIVE OFFICIAL GRID TELEMETRY ·{" "}
-                  <code className="text-c9-ink">
-                    lol/events_{selectedSeriesId}_grid.jsonl.zst
-                  </code>
+                  RECORDED GRID MATCH
+                  {!bakedStepSec && (
+                    <>
+                      {" "}·{" "}
+                      <code className="text-c9-ink">
+                        lol/events_{selectedSeriesId}_grid.jsonl.zst
+                      </code>
+                    </>
+                  )}
                 </span>
               </>
             ) : (
@@ -521,72 +537,30 @@ export function RiftMacroCanvas({
         replay={usingRealGrid ? realReplay : null}
       />
 
-      {/* Real GRID Match & Game Selector Bar (shown whenever Real GRID .zst mode is active) */}
       {recapMode === "REAL_GRID" && gridAvailable && (
-        <div className="px-4 py-2.5 bg-surface-2 border-b border-line flex flex-wrap items-center gap-2.5 text-xs">
-          <label className="flex items-center gap-1.5 font-semibold">
-            <span className="text-muted">Official GRID Series:</span>
-            <select
-              value={selectedSeriesId}
-              onChange={(e) => {
-                const nextId = e.target.value;
-                const found = seriesList.find((s) => s.seriesId === nextId);
-                setSelectedSeriesId(nextId);
-                setSelectedGameNumber(found?.games[0]?.gameNumber ?? 1);
-              }}
-              className="border border-line bg-surface rounded px-2 py-1 text-xs font-semibold text-ink max-w-[360px]"
-            >
-              {seriesList.map((s) => (
-                <option key={s.seriesId} value={s.seriesId}>
-                  {s.isHeadToHead ? "★ H2H · " : ""}#{s.seriesId} ·{" "}
-                  {s.teamsLabel} ({s.event} · {s.scheduledStart.slice(0, 10)})
-                </option>
-              ))}
-            </select>
-          </label>
-
-          {activeSeriesMeta && (
-            <div
-              role="group"
-              aria-label="Game number"
-              className="inline-flex border border-line rounded overflow-hidden"
-            >
-              {activeSeriesMeta.games.map((g) => (
-                <button
-                  key={g.gameId}
-                  type="button"
-                  onClick={() => setSelectedGameNumber(g.gameNumber)}
-                  className={`px-2.5 py-1 font-semibold cursor-pointer ${
-                    selectedGameNumber === g.gameNumber
-                      ? "bg-c9 text-draft font-bold"
-                      : "bg-surface text-muted hover:text-ink"
-                  }`}
-                >
-                  Game {g.gameNumber}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {replayLoading && (
-            <span className="text-warning font-mono">
-              Streaming .jsonl.zst…
-            </span>
-          )}
-          {!replayLoading && usingRealGrid && realReplay && (
-            <span className="ml-auto text-muted font-mono">
-              Final score: {shortTeamTag(realReplay.blueTeam.name, "BLUE")}{" "}
-              {realReplay.blueTeam.kills} – {realReplay.redTeam.kills}{" "}
-              {shortTeamTag(realReplay.redTeam.name, "RED")} (
-              {realReplay.blueTeam.won
-                ? `${shortTeamTag(realReplay.blueTeam.name, "Blue")} W`
-                : realReplay.redTeam.won
-                ? `${shortTeamTag(realReplay.redTeam.name, "Red")} W`
-                : "Valid feed"}
-              )
-            </span>
-          )}
-        </div>
+        <ReplaySelector
+          seriesList={seriesList}
+          selectedSeriesId={selectedSeriesId}
+          selectedGameNumber={selectedGameNumber}
+          activeSeriesMeta={activeSeriesMeta}
+          onSelect={(id, game) => {
+            setSelectedSeriesId(id);
+            setSelectedGameNumber(game);
+          }}
+          loading={replayLoading}
+          bakedStepSec={bakedStepSec}
+          scoreLine={
+            usingRealGrid && realReplay
+              ? `Final score: ${shortTeamTag(realReplay.blueTeam.name, "BLUE")} ${realReplay.blueTeam.kills} – ${realReplay.redTeam.kills} ${shortTeamTag(realReplay.redTeam.name, "RED")} (${
+                  realReplay.blueTeam.won
+                    ? `${shortTeamTag(realReplay.blueTeam.name, "Blue")} W`
+                    : realReplay.redTeam.won
+                    ? `${shortTeamTag(realReplay.redTeam.name, "Red")} W`
+                    : "Valid feed"
+                })`
+              : null
+          }
+        />
       )}
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 p-4">
@@ -885,7 +859,7 @@ export function RiftMacroCanvas({
                   <div
                     key={tok.key}
                     style={{ left: `${tok.x}%`, top: `${tok.y}%` }}
-                    title={`${tok.handle} (${tok.role}) — ${tok.championName}${
+                    title={`${tok.handle} (${tok.role}), ${tok.championName}${
                       tok.activityTag ? ` · ${tok.activityTag}` : ""
                     }`}
                     className={`absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center ${
@@ -963,7 +937,7 @@ export function RiftMacroCanvas({
                 <span className="h-2.5 w-2.5 rounded-full border border-dashed border-[#d8dde1]" />
                 Objective pit
               </span>
-              <span className="basis-full text-center text-[11px] text-muted sm:basis-auto">
+              <span className="basis-full text-center text-xs text-muted sm:basis-auto">
                 Schematic landmarks; no live turret status
               </span>
             </div>
@@ -1095,7 +1069,7 @@ export function RiftMacroCanvas({
                         </span>
 
                         <span
-                          className={`text-[11px] font-semibold px-2 py-0.5 rounded border shrink-0 ${
+                          className={`text-xs font-semibold px-2 py-0.5 rounded border shrink-0 ${
                             ev.favorSide === "C9"
                               ? "border-c9 text-c9-ink"
                               : "border-opponent text-opponent"
@@ -1162,6 +1136,13 @@ export function RiftMacroCanvas({
               <p className="text-xs text-muted border-t border-line pt-2">
                 <strong>Event source:</strong>{" "}
                 {usingRealGrid ? (
+                  bakedStepSec ? (
+                    <>
+                      Recorded player positions, kills, respawns and epic
+                      monster slays from GRID series #{selectedSeriesId},
+                      sampled every {bakedStepSec} s for the whole match.
+                    </>
+                  ) : (
                   <>
                     Recorded player positions{" "}
                     <code>{`{x, y}`}</code>,{" "}
@@ -1174,6 +1155,7 @@ export function RiftMacroCanvas({
                     via Node native Zstandard (<code>node:zlib</code>) with zero
                     disk decompression.
                   </>
+                  )
                 ) : (
                   <>
                     A scripted example driven by assumed scenario

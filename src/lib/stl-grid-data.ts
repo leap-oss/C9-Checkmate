@@ -916,9 +916,16 @@ export async function streamRealGridGameReplay(params: {
     tracks[`${p.side}_${p.role}`] = pts;
   }
 
+  // Some older series report a clock far past the real end of the game (7200 s for a 30 minute match),
+  // so never run the timeline past the last position or event actually observed.
+  const observedEnd = Math.max(
+    0,
+    ...Object.values(tracks).flatMap((pts) => pts.map((q) => q.t)),
+    ...bestSession.events.map((e) => e.timeSec)
+  );
   const effectiveDuration = Math.min(
     maxSeconds,
-    Math.max(300, bestSession.maxClockSec)
+    Math.max(300, Math.min(bestSession.maxClockSec, Math.ceil(observedEnd) + 5))
   );
 
   return {

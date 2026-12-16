@@ -46,3 +46,8 @@ Formulas for the comfort index, pool drop, draft estimate and recommendation ran
 ## Known data gaps
 
 The metadata supports game outcomes, champion appearances, teams and player IDs. It does not provide lane roles, lane swaps, early jungle paths, objective times, gold at minute 10/14 or GD@15. Those require appropriately scoped event-feed analysis, license review and additional validation. The recommendation ranking has not been backtested against recorded drafts.
+
+
+## Hosted replays (derived data)
+
+`public/replays` holds 136 games from the 50 most recent Cloud9 series, one file per game plus `index.json`. Each file keeps the whole match: one position sample every 6 seconds per player (plus the samples just around a death or respawn and any teleport), the draft actions, the kill, objective and tower plate events, and the final score. The original event files are not committed. Rebuild with `npm run dev` (with `STL_DATA_DIR` set) and `npm run replays:bake`. Movement between samples is interpolated, as in the local replay.

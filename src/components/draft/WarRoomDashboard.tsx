@@ -603,11 +603,11 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
         <div className="max-w-[1500px] mx-auto px-4 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
           <div className="order-1 flex items-center gap-2.5 sm:order-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="" className="w-8 h-8" />
+            <img src="/logo.png" alt="" width={32} height={32} className="w-8 h-8" />
             <div>
-              <div className="text-base font-extrabold leading-tight">
+              <h1 className="text-base font-extrabold leading-tight">
                 C9 CHECKMATE
-              </div>
+              </h1>
               <div className="sr-only">
                 Hackathon prototype for Cloud9 × JetBrains
               </div>
@@ -1257,7 +1257,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
                   </dd>
                 </div>
               </dl>
-              <p className="text-[11px] text-muted">
+              <p className="text-xs text-muted">
                 GRID data through{" "}
                 {GRID_STATS_DATE_FORMATTER.format(new Date(PROFILE_DATA_AS_OF))}
                 , {PROFILE_DATA_COVERAGE.validGames.toLocaleString("en-US")}{" "}

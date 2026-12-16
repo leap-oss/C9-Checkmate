@@ -208,7 +208,7 @@ Title: **How well have calls like this worked?**
 
 ### 5.7 Consequence: Early-game map `[Implemented]` + labeling `[Planned]`
 - **Mode switch:** `Real replay` | `Scenario`.
-  - **Real replay** streams a real series (local only until organizers confirm hosting of position traces). In the cloud build the option is replaced by a disabled item with the text `Real replay runs locally`, and a banner explains it.
+  - **Recorded GRID replay** plays a full recorded match. Locally it streams the original files at full resolution. On the hosted demo it plays derived replays from `public/replays` (one position sample every 6 s, whole match). The organizers confirmed that showing data points in any form is fine as long as the original GRID files are not committed as given. The map header says which of the two sources is in use.
   - **Scenario** is a model-generated illustration. It is labeled `SCENARIO · not a prediction` and the section title is `Illustrative scenario`, not `Projected consequence`, unless two clearly different drafts demonstrably produce different outputs. `[Verify]`
 - Scoreboard (`C9 kills`, clock, `Gold Δ`, `Opp kills`), speed `15× / 30× / 60×`, trails toggle.
 - Playback lifecycle (spawn, camps, kills with death timers, respawn, recall) stays. Derived events (recall detection, interpolation between samples) carry an `INFERRED` chip in the feed and a legend note.

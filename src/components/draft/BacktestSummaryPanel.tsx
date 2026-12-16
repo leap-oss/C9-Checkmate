@@ -18,7 +18,7 @@ export function BacktestSummaryPanel() {
         <h2 className="text-lg font-bold">
           How predictable are pro champion picks?
         </h2>
-        <span className="inline-flex rounded border border-line px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wide text-ink">
+        <span className="inline-flex rounded border border-line px-1.5 py-0.5 font-mono text-xs font-bold tracking-wide text-ink">
           AGGREGATE
         </span>
       </div>

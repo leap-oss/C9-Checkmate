@@ -101,7 +101,7 @@ button:not(:disabled):hover { filter: brightness(0.97); }
   --opponent: #a73e46;
   --success: #357744;
   --info: #365f7a;
-  --warning: #a66b08;
+  --warning: #946000;
   --recommendation-fill: #dcae4c;
   }
 }
@@ -122,7 +122,7 @@ button:not(:disabled):hover { filter: brightness(0.97); }
   --opponent: #a73e46;
   --success: #357744;
   --info: #365f7a;
-  --warning: #a66b08;
+  --warning: #946000;
   --recommendation-fill: #dcae4c;
 }
 
@@ -170,4 +170,18 @@ body { letter-spacing: -0.015em; }
 .champion-tile:disabled { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
   .champion-tile:not(:disabled):is(:hover, :focus-visible) { transform: none; }
+}
+
+/* Touch targets: 44px minimum on phones and coarse pointers (R-03). Inline links inside paragraphs are exempt. */
+@media (max-width: 640px), (pointer: coarse) {
+  button,
+  select,
+  [role="button"],
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+    min-height: 44px;
+  }
+  button { min-width: 44px; }
+  summary { min-height: 44px; min-width: 44px; display: flex; align-items: center; }
+  input[type="range"] { min-height: 44px; }
+  a[href]:not(p a, footer a) { display: inline-flex; align-items: center; min-height: 44px; }
 }

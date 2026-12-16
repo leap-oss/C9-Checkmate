@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ProTeamProfile } from "@/types/esports";
 import { NormalizedGridTelemetrySummary } from "@/engine/grid-normalizer";
 import {
@@ -47,6 +47,24 @@ export function LiveGridInspectorModal({
     note?: string;
   } | null>(null);
 
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const returnFocusTo = useRef<Element | null>(null);
+
+  // Escape closes, focus moves into the dialog and returns to the trigger on close.
+  useEffect(() => {
+    if (!isOpen) return;
+    returnFocusTo.current = document.activeElement;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      (returnFocusTo.current as HTMLElement | null)?.focus?.();
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const runGridQuery = async () => {
@@ -83,13 +101,22 @@ export function LiveGridInspectorModal({
   const shownNormalized = responseState?.normalized ?? activeTelemetry;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-      <div className="w-full max-w-3xl rounded-md border border-line bg-surface text-ink shadow-xl overflow-hidden">
+    <div
+      className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="grid-inspector-title"
+        className="w-full max-w-3xl rounded-md border border-line bg-surface text-ink shadow-xl overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4 border-b border-line">
           <div className="flex items-center gap-2.5">
             <Database className="w-5 h-5 text-c9-ink" />
             <div>
-              <h2 className="text-base font-bold">
+              <h2 id="grid-inspector-title" className="text-base font-bold">
                 Developer Inspector: GRID Esports GraphQL Pipeline
               </h2>
               <p className="text-xs text-muted">
@@ -100,10 +127,12 @@ export function LiveGridInspectorModal({
           </div>
           <button
             type="button"
+            ref={closeRef}
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-line text-muted hover:text-ink cursor-pointer"
+            aria-label="Close inspector"
+            className="p-3 rounded-lg hover:bg-line text-muted hover:text-ink cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 

@@ -56,7 +56,7 @@ npm run backtest:recs    # recommender vs baselines on recorded drafts
 npm run seed:grid -- --as-of 2026-09-27T22:30:11.955Z --series 3000374
 ```
 
-Recorded replays and the recorded-draft viewer read the local data folder and are disabled on public deployments unless `GRID_PUBLIC_DATA_DEMO_APPROVED=true` is set. Open policy questions are tracked in [docs/open-questions.md](./docs/open-questions.md).
+The hosted demo plays full-length recorded matches from `public/replays`: derived files with one position sample every 6 seconds (rebuild with `npm run replays:bake` while `npm run dev` runs against the data folder). Locally, with the data folder present, replays stream the original files at full resolution. The raw-file API routes stay disabled on public deployments unless `GRID_PUBLIC_DATA_DEMO_APPROVED=true` is set. Organizer answers on licensing (public demo, replay excerpts, logos, LLM calls, project name) are recorded in [docs/open-questions.md](./docs/open-questions.md).
 
 ## Backtests
 
@@ -86,7 +86,7 @@ Project structure: draft rules and scoring in `src/engine/`, data in `src/data/`
 
 ## JetBrains tools
 
-The December 2026 rebuild (GRID-backed profiles, recommender fixes, backtest, mobile layout, guided tour) was developed in sessions run through **JetBrains Air**. Details and limits, including that no time savings are claimed, are in [docs/ai-agent-benchmark.md](./docs/ai-agent-benchmark.md). Project guidance for agents lives in [.junie/guidelines.md](./.junie/guidelines.md).
+The December 2026 rebuild (GRID-backed profiles, recommender fixes, backtest, mobile layout, guided tour) was developed with the Claude Code agent routed through the **JetBrains Air CLI** gateway, using the hackathon's Air AI quota. Details and limits, including that no time savings are claimed, are in [docs/ai-agent-benchmark.md](./docs/ai-agent-benchmark.md). Project guidance for agents lives in [.junie/guidelines.md](./.junie/guidelines.md).
 
 ## License and attribution
 
