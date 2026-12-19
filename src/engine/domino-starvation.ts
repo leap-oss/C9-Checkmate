@@ -1,6 +1,8 @@
 import { CHAMPION_BY_ID } from "@/data/champions";
 import {
   CompletedDraftAction,
+  DraftSide,
+  FearlessRule,
   PlayerStarvationReport,
   ProTeamProfile,
   Role,
@@ -119,8 +121,9 @@ export function analyzeOpponentPoolStarvation(params: {
 
 /**
  * Reconstructs true historical Game 1..(current-1) Fearless lock snapshots AND
- * projects future Games current..5 so the Bo5 Domino Pipeline shows genuine
- * progressive pool exhaustion from Game 1 -> Game 5.
+ * projects future games up to the series length (5 by default) so the Domino Pipeline
+ * shows progressive pool exhaustion. With `fearlessRule: "OWN"` only the opponent's own
+ * picks lock its pool (pass its own lock list as `fearlessLockedChampions` and `c9Side`).
  */
 export function buildBo5DominoProjection(params: {
   opponentTeam: ProTeamProfile;
@@ -129,6 +132,9 @@ export function buildBo5DominoProjection(params: {
   fearlessLockedChampions: string[];
   completedGames?: SeriesGameRecord[];
   completedActions: CompletedDraftAction[];
+  seriesLength?: number;
+  fearlessRule?: FearlessRule;
+  c9Side?: DraftSide;
 }): DominoSeriesProjectionNode[] {
   const {
     opponentTeam,
@@ -136,10 +142,15 @@ export function buildBo5DominoProjection(params: {
     fearlessLockedChampions,
     completedGames = [],
     completedActions,
+    seriesLength = 5,
+    fearlessRule = "BOTH",
+    c9Side,
   } = params;
+  const ownOnly = fearlessRule === "OWN" && c9Side !== undefined;
+  const oppSide: DraftSide = c9Side === "BLUE" ? "RED" : "BLUE";
 
   const activePicked = completedActions
-    .filter((a) => a.action === "PICK")
+    .filter((a) => a.action === "PICK" && (!ownOnly || a.side === oppSide))
     .map((a) => a.championId);
 
   const evaluateAtLockSet = (lockSet: Set<string>) => {
@@ -186,13 +197,15 @@ export function buildBo5DominoProjection(params: {
   const cumulativeHistoryLocks = new Set<string>();
   const futureProjectionLocks = new Set<string>(fearlessLockedChampions);
 
-  for (let g = 1; g <= 5; g++) {
+  for (let g = 1; g <= seriesLength; g++) {
     if (g < currentGameNumber) {
       // Reconstruct exact cumulative locks after Completed Game g
       const rec = completedGames.find((cg) => cg.gameNumber === g);
       if (rec) {
-        rec.bluePicks.forEach((c) => cumulativeHistoryLocks.add(c));
-        rec.redPicks.forEach((c) => cumulativeHistoryLocks.add(c));
+        const oppPicks = rec.c9Side === "BLUE" ? rec.redPicks : rec.bluePicks;
+        (ownOnly ? oppPicks : [...rec.bluePicks, ...rec.redPicks]).forEach((c) =>
+          cumulativeHistoryLocks.add(c)
+        );
       } else {
         // Fallback slice if completedGames record wasn't passed
         fearlessLockedChampions

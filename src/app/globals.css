@@ -185,3 +185,7 @@ body { letter-spacing: -0.015em; }
   input[type="range"] { min-height: 44px; }
   a[href]:not(p a, footer a) { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* The header is sticky: keep anchors and scrolled-to targets clear of it. */
+html { scroll-padding-top: 5rem; }
+@media (max-width: 640px) { html { scroll-padding-top: 7rem; } }

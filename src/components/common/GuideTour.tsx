@@ -17,7 +17,7 @@ const STEPS: TourStep[] = [
   {
     target: "series",
     title: "Set up the series",
-    body: "A series is five games. Choose whether Cloud9 starts on Blue or Red. “Simulate opponent” lets the app make the opponent's picks and bans; switch to manual to enter them yourself.",
+    body: "Choose Bo5, Bo3 or Bo1 (the ⋯ menu also sets whether a champion picked in an earlier game is locked for both teams or only for the team that picked it). Choose whether Cloud9 starts on Blue or Red. “Simulate opponent” lets the app make the opponent's picks and bans; switch to manual to enter them yourself.",
   },
   {
     target: "recommendation",
@@ -50,19 +50,24 @@ const STEPS: TourStep[] = [
     body: "Evidence for how far to trust the suggestions. It compares simple history baselines and this app's own pick recommender against thousands of recorded pro picks. The recommender beats chance by about five times but not the simple “most-played champion” baseline, and the panel says so.",
   },
   {
+    target: "macro",
+    title: "Scout across many games",
+    body: "How this opponent plays across every recorded game against Cloud9 before the case-study cutoff: when they take first blood, dragon, grubs and turret plates, how big their gold lead is at 10, 15 and 20 minutes, and a heat map of where each role spends the first 15 minutes.",
+  },
+  {
     target: "draft-replay",
     title: "Replay a recorded draft",
-    body: "Steps through the real pick and ban order of a recorded series, one action at a time, separate from your own draft. It reads the GRID data folder, so it only has content when that folder is present locally.",
+    body: "Steps through the real pick and ban order of a recorded series, one action at a time, separate from your own draft.",
   },
   {
     target: "map-header",
     title: "Watch the early game",
-    body: "The map shows the first 14 minutes. “Recorded GRID” replays a real match from the GRID event feed with movement interpolated between samples (local data only). “Illustrative scenario” is a scripted example built from your draft, not a prediction. Change the speed with 15x, 30x or 60x.",
+    body: "“Recorded GRID” replays a whole real match with movement interpolated between samples; the hosted demo uses one sample every 6 seconds. Below the map are a gold and XP lead chart with the biggest swings, and a final scoreboard. “Illustrative scenario” is a scripted first 14 minutes built from your draft, not a prediction. Change the speed with 15x, 30x or 60x.",
   },
   {
     target: "event-feed",
     title: "Jump through the event feed",
-    body: "Kills and objectives in order. For a recorded match this is the GRID event feed. For the illustrative scenario it is scripted. Click an entry to jump the replay to that moment.",
+    body: "Kills, objectives and turret plates in order, with filters. For a recorded match this is the GRID event feed with the real kill locations; for the illustrative scenario it is scripted. Click an entry to jump the replay to that moment.",
   },
   {
     target: "header-actions",
@@ -83,14 +88,19 @@ export function GuideTour({
   open,
   onClose,
   onLoadCaseStudy,
+  onStepTarget,
 }: {
   open: boolean;
   onClose: () => void;
   onLoadCaseStudy: () => void;
+  /** Lets the page reveal a target first, for example a control inside the phone menu. */
+  onStepTarget?: (target: string) => void;
 }) {
   const [index, setIndex] = useState(0);
   const [layout, setLayout] = useState<Layout | null>(null);
   const tipRef = useRef<HTMLDivElement>(null);
+  const stepCallback = useRef(onStepTarget);
+  stepCallback.current = onStepTarget;
   const primary = useRef<HTMLButtonElement>(null);
   const step = STEPS[index];
   const last = index === STEPS.length - 1;
@@ -128,6 +138,8 @@ export function GuideTour({
   // Scroll the target into view when the step changes.
   useEffect(() => {
     if (!open) return;
+    stepCallback.current?.(step.target);
+    const later = window.setTimeout(place, 150); // the target may only exist after the page reacts
     const el = document.querySelector<HTMLElement>(`[data-tour="${step.target}"]`);
     if (el) {
       const r = el.getBoundingClientRect();
@@ -135,7 +147,10 @@ export function GuideTour({
       el.scrollIntoView({ block: tall ? "start" : "center", behavior: "auto" });
     }
     const id = requestAnimationFrame(place);
-    return () => cancelAnimationFrame(id);
+    return () => {
+      cancelAnimationFrame(id);
+      window.clearTimeout(later);
+    };
   }, [open, index, step.target, place]);
 
   // Re-measure after the tip renders, and when the page moves.

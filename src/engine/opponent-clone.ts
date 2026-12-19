@@ -233,19 +233,43 @@ export function computeOpponentCloneDecision(params: {
  * pools, catalog synergy/counter tags and Fearless pool pressure. Heuristic
  * scores, not validated win-rate lift.
  */
+/** Points added to a recommendation score. Defaults are the hand-set values the app shipped with. */
+export interface PickWeights {
+  signature: number; // the player's most played champions
+  popularity: number; // scales with games played relative to the player's most played champion
+  denialBase: number;
+  denialDrop: number; // per point of comfort drop the opponent suffers
+  synergyPer: number; // per synergy hit, at most two count
+  counterPer: number; // per counter hit, at most two count
+}
+
+export const DEFAULT_PICK_WEIGHTS: PickWeights = {
+  signature: 6,
+  popularity: 0,
+  denialBase: 10,
+  denialDrop: 0.4,
+  synergyPer: 4,
+  counterPer: 4,
+};
+
 export function getC9TacticalRecommendations(params: {
   c9Team: ProTeamProfile;
   opponentTeam: ProTeamProfile;
   c9Side: DraftSide;
   currentGameNumber: number;
   fearlessLockedChampions: string[];
+  /** Locks that apply to the opponent's pool when they differ from Cloud9's (the OWN rule). */
+  opponentLockedChampions?: string[];
   completedActions: CompletedDraftAction[];
+  weights?: Partial<PickWeights>;
 }): DraftRecommendation[] {
+  const w: PickWeights = { ...DEFAULT_PICK_WEIGHTS, ...params.weights };
   const {
     c9Team,
     opponentTeam,
     c9Side,
     fearlessLockedChampions,
+    opponentLockedChampions = fearlessLockedChampions,
     completedActions,
   } = params;
 
@@ -268,7 +292,7 @@ export function getC9TacticalRecommendations(params: {
 
   const starvationReports = analyzeOpponentPoolStarvation({
     opponentTeam,
-    fearlessLockedChampions,
+    fearlessLockedChampions: opponentLockedChampions,
     completedActions,
   });
 
@@ -358,8 +382,12 @@ export function getC9TacticalRecommendations(params: {
         `${c9Player.handle} is ${stat.wins}-${stat.games - stat.wins} on ${meta.name} in ${stat.games} recorded games`
       );
       if (stat.isSignature) {
-        score += 6;
+        score += w.signature;
         tags.push("Most played");
+      }
+      if (w.popularity > 0) {
+        const maxGames = Math.max(1, ...c9Player.championPool.map((p) => p.games));
+        score += w.popularity * (stat.games / maxGames);
       }
     } else {
       notes.push(`${c9Player.handle} has no recorded games on ${meta.name}`);
@@ -370,7 +398,7 @@ export function getC9TacticalRecommendations(params: {
     // in full when the Cloud9 player actually plays the champion.
     const burn = burnTargets.get(meta.id);
     if (burn) {
-      score += stat ? 10 + burn.drop * 0.4 : 4;
+      score += stat ? w.denialBase + burn.drop * w.denialDrop : 4;
       tags.push(`Denies ${burn.handle}`);
       notes.push(
         `also removes ${burn.handle}'s best remaining pick (-${burn.drop} comfort)`
@@ -385,7 +413,7 @@ export function getC9TacticalRecommendations(params: {
       synHits += meta.synergyTags.filter((t) => pMeta.synergyTags.includes(t)).length;
     }
     if (synHits > 0) {
-      score += Math.min(synHits, 2) * 4;
+      score += Math.min(synHits, 2) * w.synergyPer;
       tags.push("Synergy");
     }
 
@@ -403,7 +431,7 @@ export function getC9TacticalRecommendations(params: {
       }
     }
     if (counterHits > 0) {
-      score += Math.min(counterHits, 2) * 4;
+      score += Math.min(counterHits, 2) * w.counterPer;
       tags.push("Counter");
     }
 

@@ -3,8 +3,10 @@ import {
   CompletedDraftAction,
   DraftSide,
   DraftStepSpec,
+  FearlessRule,
   ProTeamProfile,
   Role,
+  SeriesGameRecord,
 } from "@/types/esports";
 
 export const ALL_ROLES: Role[] = ["TOP", "JNG", "MID", "BOT", "SUP"];
@@ -72,6 +74,39 @@ export function getUnavailableChampionSet(
   return set;
 }
 
+export interface TeamLocks {
+  c9: string[];
+  opp: string[];
+}
+
+/** Each team's own earlier picks. Without game records (old saved state) the union stands in for both. */
+export function teamLocksFromGames(games: SeriesGameRecord[], union: string[]): TeamLocks {
+  if (games.length === 0) return { c9: union, opp: union };
+  const c9 = new Set<string>();
+  const opp = new Set<string>();
+  for (const game of games) {
+    const c9Blue = game.c9Side === "BLUE";
+    (c9Blue ? game.bluePicks : game.redPicks).forEach((id) => c9.add(id));
+    (c9Blue ? game.redPicks : game.bluePicks).forEach((id) => opp.add(id));
+  }
+  return { c9: [...c9], opp: [...opp] };
+}
+
+/**
+ * The lock list that applies to `team` for `action`. Under BOTH it is the shared list.
+ * Under OWN a team is only blocked from picking its own earlier picks; bans are never blocked by locks.
+ */
+export function lockedForTeam(
+  rule: FearlessRule,
+  union: string[],
+  locks: TeamLocks,
+  team: "c9" | "opp",
+  action?: "BAN" | "PICK"
+): string[] {
+  if (rule === "BOTH") return union;
+  return action === "BAN" ? [] : locks[team];
+}
+
 export function isChampionSelectable(
   championId: string,
   fearlessLockedChampions: string[],
@@ -83,7 +118,7 @@ export function isChampionSelectable(
   if (fearlessLockedChampions.includes(championId)) {
     return {
       allowed: false,
-      reason: `${CHAMPION_BY_ID[championId].name} is Fearless-Locked from a previous game in this Bo5 series.`,
+      reason: `${CHAMPION_BY_ID[championId].name} is Fearless-Locked from a previous game in this series.`,
     };
   }
   const existing = completedActions.find((a) => a.championId === championId);

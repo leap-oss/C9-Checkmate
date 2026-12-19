@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "C9 CHECKMATE | Fearless Bo5 draft planner",
+  title: "C9 CHECKMATE | Fearless draft planner (Bo1, Bo3, Bo5)",
   description:
     "Fearless best-of-five draft planner for League of Legends coaches: opponent champion pools and draft tendencies from GRID match data, with pick and ban recommendations.",
 };

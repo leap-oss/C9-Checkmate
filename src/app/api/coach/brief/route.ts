@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { CLOUD9_PROFILE } from "@/data/team-profiles";
 import { CHAMPION_BY_ID } from "@/data/champions";
 import { analyzeOpponentPoolStarvation } from "@/engine/domino-starvation";
-import { evaluateC9WinProbability } from "@/engine/fearless-rules";
+import { evaluateC9WinProbability, lockedForTeam, teamLocksFromGames } from "@/engine/fearless-rules";
 import { sanitizePlaybook } from "@/lib/playbook-validation";
 import { ALL_PRO_TEAMS } from "@/data/team-profiles";
 
@@ -31,7 +31,13 @@ export async function POST(req: NextRequest) {
   const opponent = ALL_PRO_TEAMS[state.opponentTeamId];
   const reports = analyzeOpponentPoolStarvation({
     opponentTeam: opponent,
-    fearlessLockedChampions: state.fearlessLockedChampions,
+    fearlessLockedChampions: lockedForTeam(
+      state.fearlessRule ?? "BOTH",
+      state.fearlessLockedChampions,
+      teamLocksFromGames(state.completedGames, state.fearlessLockedChampions),
+      "opp",
+      "PICK"
+    ),
     completedActions: state.activeDraftActions,
   });
   const estimate = evaluateC9WinProbability({

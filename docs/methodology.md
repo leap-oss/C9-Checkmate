@@ -78,3 +78,18 @@ When the real pick was one of the recorded champions of a player with an open ro
 - Event sources verify the published format for the named event/stage; the no-repeat check is a data-quality filter, not an independent rules source.
 
 For local regeneration and the separate as-of seed details, see [GRID methodology](./grid-methodology.md). Official rule references are linked per event in the aggregate JSON; key sources include Riot's [2025 season announcement](https://lolesports.com/news/looking-ahead-lol-esports-2025), [2025 Fearless extension](https://lolesports.com/news/fearless-draft-takes-over-2025), [LEC format](https://lolesports.com/en-GB/news/2025-lec-season-changes-all-you-need-to-know), [LTA format](https://lolesports.com/en-US/news/introducing-league-of-legends-championship-of-the-americas), [LCS 2026 update](https://lolesports.com/news/lcs-2026-updates) and [LCS Promotion Tournament](https://lolesports.com/en-US/news/lcs-promotion-tournament-wsci).
+
+## Weight tuning experiment
+
+`npm run backtest:recs -- --tune` searches 108 combinations of four pick weights (most-played bonus 0/6/12, a games-played term 0/15/30/45, synergy 0/2/4 per hit, counter 0/2/4 per hit) on the oldest 70% of the series (109 series, 725 decisions) and then scores the best and the shipped weights on the newest 30% (47 series, 395 decisions), which the search never sees. Result in `src/data/recommendation-tuning.json`: the best training weights reached 25.9% top-3 in training, but on the held-out series they scored 24.8% against 25.3% for the shipped weights, and the most-played baseline scored 27.6%. A difference of one point on 395 decisions is within noise, so no weights were changed. Fearless denial and ban scoring are not exercised by this test (the real opponent is not profiled), so they were not tuned.
+
+## Series length and Fearless lock rule
+
+- The series can be Bo1, Bo3 or Bo5. The series ends after the last game and the pool-pressure table shows one column per game of the chosen length. Changing the length starts a new series (undo restores it). With Bo3 only two games of picks can lock champions before the last game, so pool pressure is much milder than in a Bo5.
+- Lock rule `BOTH` (default): every champion picked by either team in an earlier game is locked for both teams. Rule `OWN`: a team is locked out of its own earlier picks only, so a champion the opponent used is still open to Cloud9. Bans are never locked by either rule. Which version a league uses differs by event, and this app does not check each event.
+- Under `OWN` the opponent's pool pressure counts only the opponent's own picks. Share links store the length and the rule; links made before these options existed read as Bo5 with `BOTH`. Playbooks saved to the optional database do not store them yet and read as Bo5 with `BOTH`.
+
+## Macro aggregates and replay statistics
+
+See `docs/grid-methodology.md` for how `public/replays/macro.json` and the gold and XP series are built, and their limits.
+

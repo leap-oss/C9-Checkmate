@@ -1,5 +1,6 @@
 import backtestSummary from "@/data/backtest-summary.json";
 import recBacktest from "@/data/recommendation-backtest.json";
+import tuning from "@/data/recommendation-tuning.json";
 
 const formatObservedRate = (
   metric: typeof backtestSummary.baselines.opponentMostFrequent.top1,
@@ -110,6 +111,12 @@ export function BacktestSummaryPanel() {
         </div>
         <p className="mt-2 text-xs text-muted">
           The recommender finds the real pick about five times as often as chance, but not more often than simply suggesting each player&apos;s most-played champion. Its added value is role-safe lineups, Fearless denial and the evidence it shows, not a higher hit rate.
+        </p>
+        <p className="mt-2 text-xs text-muted">
+          We also tried tuning the weights. A search on the oldest {tuning.split.trainSeries} series found weights that looked
+          better there, but on the newest {tuning.split.testSeries} series (never seen by the search) they found the real pick in the top 3{" "}
+          {(tuning.best.test.top3 * 100).toFixed(1)}% of the time against {(tuning.default.test.top3 * 100).toFixed(1)}% for the shipped weights, and
+          the most-played baseline got {(tuning.mostPlayedBaseline.test.top3 * 100).toFixed(1)}%. The gains did not carry over, so the weights stay as set by hand.
         </p>
       </div>
 

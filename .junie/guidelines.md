@@ -25,4 +25,4 @@ npm test
 npm run build
 ```
 
-Data-dependent tests should skip when `STL_DATA_DIR` is unavailable. Do not claim a Junie benchmark, time saved or JetBrains task history unless a real dated experiment log supports it.
+Data-dependent tests should skip when `STL_DATA_DIR` is unavailable. Junie has been used for project work; do not state that no Junie sessions occurred. This usage history is not itself a benchmark: make no claims about time saved or comparative performance without a real, dated experiment log and a comparable baseline.

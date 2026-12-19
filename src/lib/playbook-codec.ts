@@ -16,6 +16,10 @@ interface CompactPlaybook {
   cg: Array<["B" | "R", string, string, string, string, string | 0, number | 0]>;
   a: string;
   n: string;
+  /** Series length, only written when it is not 5. */
+  s?: 1 | 3;
+  /** Fearless rule, only written for "OWN". */
+  r?: "O";
 }
 
 function toBase64Url(text: string): string {
@@ -49,6 +53,8 @@ export function encodePlaybookToken(playbook: SavedFearlessPlaybook): string {
     ]),
     a: playbook.activeDraftActions.map((action) => action.championId).join(","),
     n: playbook.coachNotes,
+    ...(playbook.seriesLength === 1 || playbook.seriesLength === 3 ? { s: playbook.seriesLength } : {}),
+    ...(playbook.fearlessRule === "OWN" ? { r: "O" as const } : {}),
   };
   return toBase64Url(JSON.stringify(compact));
 }
@@ -66,6 +72,8 @@ export function decodePlaybookToken(token: string): SavedFearlessPlaybook | null
       opponentTeamId: parsed.o,
       c9Side: parsed.c === "B" ? "BLUE" : parsed.c === "R" ? "RED" : undefined,
       currentGameNumber: parsed.g,
+      seriesLength: parsed.s,
+      fearlessRule: parsed.r === "O" ? "OWN" : "BOTH",
       completedGames: parsed.cg.map((game) =>
         Array.isArray(game)
           ? {

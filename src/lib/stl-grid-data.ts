@@ -59,7 +59,12 @@ export interface RealGridGameReplayPayload {
     kills: number;
     deaths: number;
     assists: number;
+    netWorth?: number;
+    experiencePoints?: number;
+    visionScore?: number;
   }>;
+  /** Team gold and XP over time: [t, blueNetWorth, redNetWorth, blueXp, redXp], about every 10 s. */
+  stats?: Array<[number, number, number, number, number]>;
   timeline: MatchRecapTimeline;
 }
 
@@ -355,11 +360,16 @@ export async function streamRealGridGameReplay(params: {
         kills: number;
         deaths: number;
         assists: number;
+        netWorth?: number;
+        experiencePoints?: number;
+        visionScore?: number;
       }
     >;
     rawPoints: Map<string, RecapKeyframe[]>;
     events: RecapFeedEvent[];
     firstBloodRecorded: boolean;
+    stats: Array<[number, number, number, number, number]>;
+    latest: Partial<Record<DraftSide, { nw: number; xp: number }>>;
   }
 
   const createEmptySession = (): SessionCapture => ({
@@ -375,6 +385,8 @@ export async function streamRealGridGameReplay(params: {
     rawPoints: new Map(),
     events: [],
     firstBloodRecorded: false,
+    stats: [],
+    latest: {},
   });
 
   const sessions: SessionCapture[] = [];
@@ -451,6 +463,7 @@ export async function streamRealGridGameReplay(params: {
           state?: {
             name?: string;
             position?: { x?: number; y?: number };
+            game?: { position?: { x?: number; y?: number } };
           };
         };
         target?: {
@@ -459,6 +472,7 @@ export async function streamRealGridGameReplay(params: {
           state?: {
             name?: string;
             position?: { x?: number; y?: number };
+            game?: { position?: { x?: number; y?: number } };
           };
         };
         seriesState?: Record<string, unknown>;
@@ -514,6 +528,8 @@ export async function streamRealGridGameReplay(params: {
                 side?: string;
                 won?: boolean;
                 kills?: number;
+                netWorth?: number;
+                experiencePoints?: number;
                 players?: Array<{
                   id?: string;
                   name?: string;
@@ -523,6 +539,9 @@ export async function streamRealGridGameReplay(params: {
                   kills?: number;
                   deaths?: number;
                   killAssistsReceived?: number;
+                  netWorth?: number;
+                  experiencePoints?: number;
+                  visionScore?: number;
                 }>;
               }>;
             }>;
@@ -616,6 +635,11 @@ export async function streamRealGridGameReplay(params: {
           if (typeof tm.won === "boolean") cur.redTeam.won = tm.won;
         }
 
+        if (sideUpper && (typeof tm.netWorth === "number" || typeof tm.experiencePoints === "number")) {
+          const was = cur.latest[sideUpper] ?? { nw: 0, xp: 0 };
+          cur.latest[sideUpper] = { nw: tm.netWorth ?? was.nw, xp: tm.experiencePoints ?? was.xp };
+        }
+
         for (const p of tm.players ?? []) {
           if (!p.id) continue;
           const pid = String(p.id);
@@ -640,6 +664,12 @@ export async function streamRealGridGameReplay(params: {
               typeof p.killAssistsReceived === "number"
                 ? p.killAssistsReceived
                 : existing?.assists ?? 0,
+            netWorth: p.netWorth ?? existing?.netWorth,
+            experiencePoints: p.experiencePoints ?? existing?.experiencePoints,
+            visionScore:
+              typeof p.visionScore === "number"
+                ? Math.round(p.visionScore)
+                : existing?.visionScore,
           });
 
           if (p.position) {
@@ -648,31 +678,38 @@ export async function streamRealGridGameReplay(params: {
         }
       }
 
+      const { BLUE: latestBlue, RED: latestRed } = cur.latest;
+      const lastStat = cur.stats[cur.stats.length - 1];
+      if (latestBlue && latestRed && currentClock <= maxSeconds && (!lastStat || currentClock - lastStat[0] >= 10)) {
+        cur.stats.push([currentClock, latestBlue.nw, latestRed.nw, latestBlue.xp, latestRed.xp]);
+      }
+
       // Handle discrete tactical events up to maxSeconds
       if (currentClock <= maxSeconds) {
+        // GRID nests an entity's world position under state.game.position
+        const posOf = (st?: { position?: { x?: number; y?: number }; game?: { position?: { x?: number; y?: number } } }) =>
+          st?.game?.position ?? st?.position;
+        const actorPos = posOf(ev.actor?.state);
+        const targetPos = posOf(ev.target?.state);
         const actorId = ev.actor?.id ? String(ev.actor.id) : "";
         const targetId = ev.target?.id ? String(ev.target.id) : "";
         const actorMeta = cur.playerMeta.get(actorId);
         const targetMeta = cur.playerMeta.get(targetId);
 
-        if (ev.actor?.state?.position && actorMeta) {
-          recordPoint(actorId, currentClock, ev.actor.state.position, "ALIVE");
-        }
-
         if (evType === "player-killed-player" && actorMeta && targetMeta) {
           const isFb = !cur.firstBloodRecorded;
           cur.firstBloodRecorded = true;
 
-          const killCoords = ev.target?.state?.position
+          const killCoords = targetPos
             ? worldToPct(
-                ev.target.state.position.x ?? 7500,
-                ev.target.state.position.y ?? 7500,
+                targetPos.x ?? 7500,
+                targetPos.y ?? 7500,
                 cur.bounds
               )
-            : ev.actor?.state?.position
+            : actorPos
             ? worldToPct(
-                ev.actor.state.position.x ?? 7500,
-                ev.actor.state.position.y ?? 7500,
+                actorPos.x ?? 7500,
+                actorPos.y ?? 7500,
                 cur.bounds
               )
             : { x: 50, y: 50 };
@@ -680,7 +717,7 @@ export async function streamRealGridGameReplay(params: {
           recordPoint(
             actorId,
             currentClock,
-            ev.actor?.state?.position,
+            actorPos,
             "COMBAT",
             false,
             isFb ? "First Blood!" : "Kill!"
@@ -688,7 +725,7 @@ export async function streamRealGridGameReplay(params: {
           recordPoint(
             targetId,
             currentClock,
-            ev.target?.state?.position,
+            targetPos,
             "DEAD",
             false,
             "Eliminated"
@@ -724,7 +761,7 @@ export async function streamRealGridGameReplay(params: {
           recordPoint(
             targetId,
             currentClock,
-            ev.target?.state?.position ?? fountainPos,
+            targetPos ?? fountainPos,
             "ALIVE",
             true,
             "Respawned at Base"
@@ -785,10 +822,10 @@ export async function streamRealGridGameReplay(params: {
             ? { x: 84, y: 80 }
             : { x: 52, y: 48 };
 
-          const coords = ev.actor?.state?.position
+          const coords = actorPos
             ? worldToPct(
-                ev.actor.state.position.x ?? 7500,
-                ev.actor.state.position.y ?? 7500,
+                actorPos.x ?? 7500,
+                actorPos.y ?? 7500,
                 cur.bounds
               )
             : defaultPos;
@@ -796,7 +833,7 @@ export async function streamRealGridGameReplay(params: {
           recordPoint(
             actorId,
             currentClock,
-            ev.actor?.state?.position,
+            actorPos,
             isPlateOrTower ? "COMBAT" : "CLEARING_CAMP",
             false,
             objLabel
@@ -819,6 +856,7 @@ export async function streamRealGridGameReplay(params: {
               favorSide: actorIsC9 ? "C9" : "OPPONENT",
               killerChampId: mapGridCharacterNameToId(actorMeta.championName),
               killerHandle: actorMeta.handle,
+              objective: objLabel,
               x: coords.x,
               y: coords.y,
               headline: `${actorMeta.handle} (${actorMeta.championName}) secured ${objLabel}`,
@@ -937,6 +975,7 @@ export async function streamRealGridGameReplay(params: {
     redTeam: bestSession.redTeam,
     draftActions: bestSession.draftActions,
     players: allAssignedPlayers,
+    stats: bestSession.stats,
     timeline: {
       durationSec: effectiveDuration,
       tracks,

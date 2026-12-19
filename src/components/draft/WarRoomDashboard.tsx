@@ -1,7 +1,7 @@
 "use client";
 
 import { ThemeSelector } from "@/components/common/ThemeSelector";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useWarRoomStore } from "@/store/warroom-store";
 import {
   CLOUD9_PROFILE,
@@ -15,8 +15,10 @@ import {
   evaluateC9WinProbability,
   getCurrentDraftStep,
   getUnavailableChampionSet,
+  lockedForTeam,
   resolveFilledRolesForSide,
   RIOT_TOURNAMENT_DRAFT_SEQUENCE,
+  teamLocksFromGames,
 } from "@/engine/fearless-rules";
 import { getC9TacticalRecommendations } from "@/engine/opponent-clone";
 import {
@@ -32,6 +34,7 @@ import { GuideTour } from "@/components/common/GuideTour";
 import { RiftMacroCanvas } from "@/components/rift/RiftMacroCanvas";
 import { DominoStarvationPanel } from "@/components/domino/DominoStarvationPanel";
 import { BacktestSummaryPanel } from "@/components/draft/BacktestSummaryPanel";
+import { MacroScoutPanel } from "@/components/draft/MacroScoutPanel";
 import { LiveGridInspectorModal } from "@/components/grid/LiveGridInspectorModal";
 import {
   DraftStepSpec,
@@ -40,7 +43,9 @@ import {
   SavedFearlessPlaybook,
 } from "@/types/esports";
 import {
+  Menu as MenuIcon,
   MoreHorizontal,
+  X as CloseIcon,
   Undo2,
   Redo2,
   AlertCircle,
@@ -99,6 +104,10 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
     opponentTeamId,
     c9Side,
     currentGameNumber,
+    seriesLength,
+    fearlessRule,
+    setSeriesLength,
+    setFearlessRule,
     seriesFinished,
     fearlessLockedChampions,
     completedGames,
@@ -132,6 +141,23 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [gridOpen, setGridOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
+  // On phones the header controls live in a slide-in menu; from sm up they sit in the header row.
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuCloseRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const opener = menuButtonRef.current;
+    menuCloseRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      opener?.focus?.();
+    };
+  }, [menuOpen]);
   const [gridTelemetry, setGridTelemetry] =
     useState<NormalizedGridTelemetrySummary | null>(null);
   const [gridStatus, setGridStatus] = useState<
@@ -170,6 +196,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
 
   const closeGuide = () => {
     setGuideOpen(false);
+    setMenuOpen(false);
     try {
       localStorage.setItem("c9-checkmate-tour-v1", "seen");
     } catch {
@@ -243,14 +270,32 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
   const blueTeam = c9Side === "BLUE" ? CLOUD9_PROFILE : opponentTeam;
   const redTeam = c9Side === "RED" ? CLOUD9_PROFILE : opponentTeam;
 
+  // Locks that apply to the team acting now (the OWN rule locks each team out of its own earlier picks only).
+  const teamLocks = useMemo(
+    () => teamLocksFromGames(completedGames, fearlessLockedChampions),
+    [completedGames, fearlessLockedChampions]
+  );
+  const actingLocks = useMemo(
+    () => lockedForTeam(fearlessRule, fearlessLockedChampions, teamLocks, isOpponentTurn ? "opp" : "c9", currentStep?.action),
+    [fearlessRule, fearlessLockedChampions, teamLocks, isOpponentTurn, currentStep?.action]
+  );
+  const c9Locks = useMemo(
+    () => lockedForTeam(fearlessRule, fearlessLockedChampions, teamLocks, "c9", currentStep?.action),
+    [fearlessRule, fearlessLockedChampions, teamLocks, currentStep?.action]
+  );
+  const oppLocks = useMemo(
+    () => lockedForTeam(fearlessRule, fearlessLockedChampions, teamLocks, "opp", "PICK"),
+    [fearlessRule, fearlessLockedChampions, teamLocks]
+  );
+
   const unavailableSet = useMemo(
     () =>
       getUnavailableChampionSet(
-        fearlessLockedChampions,
+        actingLocks,
         completedActions,
         currentStep?.action
       ),
-    [fearlessLockedChampions, completedActions, currentStep?.action]
+    [actingLocks, completedActions, currentStep?.action]
   );
 
   const winEval = useMemo(
@@ -271,14 +316,16 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
         opponentTeam,
         c9Side,
         currentGameNumber,
-        fearlessLockedChampions,
+        fearlessLockedChampions: c9Locks,
+        opponentLockedChampions: oppLocks,
         completedActions,
       }),
     [
       opponentTeam,
       c9Side,
       currentGameNumber,
-      fearlessLockedChampions,
+      c9Locks,
+      oppLocks,
       completedActions,
     ]
   );
@@ -287,10 +334,10 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
     () =>
       analyzeOpponentPoolStarvation({
         opponentTeam,
-        fearlessLockedChampions,
+        fearlessLockedChampions: oppLocks,
         completedActions,
       }),
-    [opponentTeam, fearlessLockedChampions, completedActions]
+    [opponentTeam, oppLocks, completedActions]
   );
 
   const dominoNodes = useMemo(
@@ -299,16 +346,22 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
         opponentTeam,
         c9Team: CLOUD9_PROFILE,
         currentGameNumber,
-        fearlessLockedChampions,
+        fearlessLockedChampions: oppLocks,
         completedGames,
         completedActions,
+        seriesLength,
+        fearlessRule,
+        c9Side,
       }),
     [
       opponentTeam,
       currentGameNumber,
-      fearlessLockedChampions,
+      oppLocks,
       completedGames,
       completedActions,
+      seriesLength,
+      fearlessRule,
+      c9Side,
     ]
   );
 
@@ -432,6 +485,8 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
           opponentTeamId,
           c9Side,
           currentGameNumber,
+          seriesLength,
+          fearlessRule,
           completedGames: seriesFinished
             ? completedGames.slice(0, currentGameNumber - 1)
             : completedGames,
@@ -464,6 +519,8 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
           opponentTeamId,
           c9Side,
           currentGameNumber,
+          seriesLength,
+          fearlessRule,
           completedGames: seriesFinished
             ? completedGames.slice(0, currentGameNumber - 1)
             : completedGames,
@@ -485,6 +542,43 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
       setShareLoading(false);
     }
   };
+
+  const moreActions = (
+    <>
+      <button
+        type="button"
+        onClick={(event) => {
+          event.currentTarget.closest("details")?.removeAttribute("open");
+          setMenuOpen(false);
+          loadJudgeGame4DemoScenario();
+        }}
+        className="w-full text-left px-3 py-2 text-sm font-semibold rounded hover:bg-line cursor-pointer sm:hidden"
+      >
+        Load case study: TL vs C9, Game 4
+      </button>
+      <label className="block px-3 py-2 text-sm">
+        <span className="mb-1 block text-xs font-semibold text-muted">Fearless lock rule</span>
+        <select
+          value={fearlessRule}
+          onChange={(e) => setFearlessRule(e.target.value as "BOTH" | "OWN")}
+          className="w-full rounded-md border border-line bg-surface-2 px-2 py-1.5 text-sm font-semibold cursor-pointer"
+        >
+          <option value="BOTH">Both teams are locked</option>
+          <option value="OWN">Each team: own picks only</option>
+        </select>
+      </label>
+      <button
+        type="button"
+        onClick={() => {
+          setMenuOpen(false);
+          setGridOpen(true);
+        }}
+        className="w-full text-left px-3 py-2 text-sm rounded hover:bg-line cursor-pointer"
+      >
+        Data inspector (developer)
+      </button>
+    </>
+  );
 
   const turnText = !currentStep
     ? `Game ${currentGameNumber} draft is complete.`
@@ -599,9 +693,9 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
   return (
     <div className="workspace-shell min-h-screen bg-canvas text-ink">
       {/* Header: context bar with one primary action */}
-      <header className="bg-surface border-b border-line">
+      <header className="sticky top-0 z-40 bg-surface border-b border-line">
         <div className="max-w-[1500px] mx-auto px-4 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <div className="order-1 flex items-center gap-2.5 sm:order-none">
+          <div className="flex items-center gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.png" alt="" width={32} height={32} className="w-8 h-8" />
             <div>
@@ -614,7 +708,47 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
             </div>
           </div>
 
-          <label data-tour="opponent" className="order-3 flex w-full items-center gap-2 text-sm sm:order-none sm:w-auto">
+          <button
+            type="button"
+            ref={menuButtonRef}
+            onClick={() => setMenuOpen(true)}
+            aria-expanded={menuOpen}
+            aria-controls="header-menu"
+            className="ml-auto inline-flex items-center gap-2 rounded-md border border-line bg-surface-2 px-3 text-sm font-semibold hover:bg-line cursor-pointer sm:hidden"
+          >
+            <MenuIcon aria-hidden="true" className="h-4 w-4" />
+            Menu
+          </button>
+          <p className="w-full text-xs text-muted sm:hidden" aria-live="polite">
+            vs {opponentTeam.acronym} · Game {currentGameNumber} of {seriesLength} · C9 {c9Side === "BLUE" ? "Blue" : "Red"}
+          </p>
+
+          {menuOpen && <div aria-hidden="true" onClick={() => setMenuOpen(false)} className="fixed inset-0 z-40 bg-black/40 sm:hidden" />}
+          <div
+            id="header-menu"
+            role={menuOpen ? "dialog" : undefined}
+            aria-modal={menuOpen ? true : undefined}
+            aria-label={menuOpen ? "Menu" : undefined}
+            className={`${
+              menuOpen
+                ? "max-sm:fixed max-sm:inset-y-0 max-sm:right-0 max-sm:z-50 max-sm:flex max-sm:w-[min(21rem,88vw)] max-sm:flex-col max-sm:gap-4 max-sm:overflow-y-auto max-sm:border-l max-sm:border-line max-sm:bg-surface max-sm:p-4 max-sm:shadow-xl"
+                : "max-sm:hidden"
+            } sm:contents`}
+          >
+          <div className="flex items-center justify-between sm:hidden">
+            <span className="text-base font-bold">Menu</span>
+            <button
+              type="button"
+              ref={menuCloseRef}
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close menu"
+              className="inline-flex items-center justify-center rounded-md border border-line bg-surface-2 hover:bg-line cursor-pointer"
+            >
+              <CloseIcon aria-hidden="true" className="h-4 w-4" />
+            </button>
+          </div>
+
+          <label data-tour="opponent" className="flex w-full items-center gap-2 text-sm sm:w-auto">
             <span className="sr-only">Opponent</span>
             <span className="text-xs font-semibold text-opponent">VS</span>
             <select
@@ -630,8 +764,18 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
             </select>
           </label>
 
-          <div data-tour="series" className="order-4 flex w-full items-center gap-2 text-sm sm:order-none sm:w-auto sm:flex-wrap">
-            <span className="shrink-0 font-bold whitespace-nowrap">Game {currentGameNumber} of 5</span>
+          <div data-tour="series" className="flex w-full flex-wrap items-center gap-2 text-sm sm:w-auto">
+            <span className="shrink-0 font-bold whitespace-nowrap">Game {currentGameNumber} of {seriesLength}</span>
+            <select
+              aria-label="Series length"
+              value={seriesLength}
+              onChange={(e) => setSeriesLength(Number(e.target.value) as 1 | 3 | 5)}
+              className="rounded-md border border-line bg-surface-2 px-1.5 py-1 text-xs font-semibold cursor-pointer"
+            >
+              <option value={5}>Bo5</option>
+              <option value={3}>Bo3</option>
+              <option value={1}>Bo1</option>
+            </select>
             <div
               role="group"
               aria-label="Cloud9 side"
@@ -688,7 +832,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
             )}
           </div>
 
-          <div data-tour="header-actions" className="order-2 ml-auto flex items-center gap-1.5 sm:order-none sm:gap-2">
+          <div data-tour="header-actions" className="flex flex-wrap items-center gap-1.5 sm:ml-auto sm:flex-nowrap sm:gap-2">
             {hasProgress && (
               <button
                 type="button"
@@ -701,7 +845,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
                 ) : (
                   <Share2 className="w-4 h-4" />
                 )}
-                <span className="sr-only sm:not-sr-only">
+                <span>
                   {shareLoading
                     ? "Saving…"
                     : sharedUrl
@@ -724,35 +868,22 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
               onClick={() => setGuideOpen(true)}
               aria-label="How to use this app"
               title="How to use this app"
-              className="p-2 rounded-md border border-line bg-surface-2 hover:bg-line cursor-pointer"
+              className="inline-flex items-center gap-2 p-2 rounded-md border border-line bg-surface-2 hover:bg-line cursor-pointer"
             >
               <CircleHelp aria-hidden="true" className="h-4 w-4" />
+              <span className="sm:hidden text-sm font-semibold">How to use</span>
             </button>
-            <details className="relative">
+            <details className="relative max-sm:hidden">
               <summary aria-label="More actions" title="More actions" className="list-none cursor-pointer p-2 rounded-md border border-line bg-surface-2 text-sm font-semibold hover:bg-line [&::-webkit-details-marker]:hidden">
                 <MoreHorizontal aria-hidden="true" className="h-4 w-4" />
               </summary>
               <div className="absolute right-0 mt-1 w-56 bg-surface border border-line rounded-md shadow-md z-20 p-1">
-                <button
-                  type="button"
-                  onClick={(event) => {
-                    event.currentTarget.closest("details")?.removeAttribute("open");
-                    loadJudgeGame4DemoScenario();
-                  }}
-                  className="w-full text-left px-3 py-2 text-sm font-semibold rounded hover:bg-line cursor-pointer sm:hidden"
-                >
-                  Load case study: TL vs C9, Game 4
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setGridOpen(true)}
-                  className="w-full text-left px-3 py-2 text-sm rounded hover:bg-line cursor-pointer"
-                >
-                  Data inspector (developer)
-                </button>
+                {moreActions}
               </div>
             </details>
             <ThemeSelector />
+          </div>
+          <div className="flex flex-col gap-1 border-t border-line pt-3 sm:hidden">{moreActions}</div>
           </div>
         </div>
       </header>
@@ -797,8 +928,8 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
           <section aria-live="polite" aria-labelledby="series-finished-title" className="rounded-md border border-success bg-surface p-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 id="series-finished-title" className="text-lg font-bold">Bo5 draft complete</h2>
-                <p className="mt-1 text-sm text-muted">All five practice drafts are saved in this browser. Draft estimates are uncalibrated heuristics, not match results.</p>
+                <h2 id="series-finished-title" className="text-lg font-bold">Bo{seriesLength} draft complete</h2>
+                <p className="mt-1 text-sm text-muted">All {seriesLength === 1 ? "one practice draft is" : `${seriesLength} practice drafts are`} saved in this browser. Draft estimates are uncalibrated heuristics, not match results.</p>
               </div>
               <span className="rounded-full border border-line px-2.5 py-1 text-xs font-semibold">{fearlessLockedChampions.length} Fearless locks</span>
             </div>
@@ -884,7 +1015,9 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
                   <div className="text-xs font-semibold text-ink flex items-center gap-1.5">
                     <Lock className="w-3.5 h-3.5" />
                     <span>
-                      Fearless vault: {fearlessLockedChampions.length} locked
+                      {fearlessRule === "OWN"
+                        ? `Fearless vault: ${fearlessLockedChampions.length} used in earlier games (each team is locked out of its own picks)`
+                        : `Fearless vault: ${fearlessLockedChampions.length} locked`}
                     </span>
                   </div>
                   {fearlessLockedChampions.length > 22 && (
@@ -976,7 +1109,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
               )}
               <div className="champion-grid grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-9 xl:grid-cols-11 gap-1.5 max-h-[290px] overflow-y-auto">
                 {filteredChampions.map((c) => {
-                  const fearless = fearlessLockedChampions.includes(c.id);
+                  const fearless = actingLocks.includes(c.id);
                   const used = completedActions.find(
                     (a) => a.championId === c.id
                   );
@@ -1039,7 +1172,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
                   </button>
                 </>
               ) : (
-                currentGameNumber < 5 ? (
+                currentGameNumber < seriesLength ? (
                   <button
                     type="button"
                     onClick={finalizeGameAndAdvanceBo5}
@@ -1054,7 +1187,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
                     disabled={seriesFinished}
                     className="px-3 py-1.5 rounded bg-c9 text-draft font-bold cursor-pointer disabled:opacity-60 disabled:cursor-default"
                   >
-                    {seriesFinished ? "Series complete" : "Finish Bo5 series"}
+                    {seriesFinished ? "Series complete" : `Finish Bo${seriesLength} series`}
                   </button>
                 )
               )}
@@ -1177,7 +1310,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
               ) : (
                 <div className="p-3 text-xs sm:text-sm text-muted">
                   {isDraftComplete
-                    ? currentGameNumber < 5
+                    ? currentGameNumber < seriesLength
                       ? "Check the Fearless pressure table below, then lock champions to start the next game."
                       : "Check the Fearless pressure table below, then finish the series."
                     : "A recommendation appears on Cloud9's turn."}
@@ -1333,6 +1466,8 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
           <BacktestSummaryPanel />
         </section>
 
+        <MacroScoutPanel opponentTeam={opponentTeam} c9Team={CLOUD9_PROFILE} />
+
         {/* Macro consequence */}
         <section id="early-game" className="scroll-mt-4 pb-8">
           <RiftMacroCanvas
@@ -1351,6 +1486,9 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
       <GuideTour
         open={guideOpen}
         onClose={closeGuide}
+        onStepTarget={(target) =>
+          setMenuOpen(window.innerWidth < 640 && ["opponent", "series", "header-actions"].includes(target))
+        }
         onLoadCaseStudy={loadJudgeGame4DemoScenario}
       />
 

@@ -9,16 +9,20 @@ import { CHAMPION_BY_ID, PRO_CHAMPIONS } from "@/data/champions";
 import {
   CompletedDraftAction,
   DraftSide,
+  FearlessRule,
   ProTeamProfile,
   SavedFearlessPlaybook,
   SeriesGameRecord,
+  SeriesLength,
 } from "@/types/esports";
 import {
   evaluateC9WinProbability,
   getCurrentDraftStep,
   isChampionSelectable,
+  lockedForTeam,
   resolveFilledRolesForSide,
   RIOT_TOURNAMENT_DRAFT_SEQUENCE,
+  teamLocksFromGames,
 } from "@/engine/fearless-rules";
 import {
   computeOpponentCloneDecision,
@@ -29,6 +33,8 @@ interface DraftSnapshot {
   opponentTeamId: string;
   c9Side: DraftSide;
   currentGameNumber: number;
+  seriesLength: SeriesLength;
+  fearlessRule: FearlessRule;
   seriesFinished: boolean;
   fearlessLockedChampions: string[];
   completedGames: SeriesGameRecord[];
@@ -42,7 +48,7 @@ interface WarRoomState extends DraftSnapshot {
   redo: () => void;
   opponentTeamId: string;
   c9Side: DraftSide;
-  currentGameNumber: number; // 1..5
+  currentGameNumber: number; // 1..seriesLength
   seriesFinished: boolean;
   fearlessLockedChampions: string[];
   completedGames: SeriesGameRecord[];
@@ -54,6 +60,9 @@ interface WarRoomState extends DraftSnapshot {
   getOpponentTeam: () => ProTeamProfile;
   setOpponentTeam: (teamId: string) => void;
   setC9Side: (side: DraftSide) => void;
+  /** Starts a new series of the chosen length (the draft so far can be undone). */
+  setSeriesLength: (length: SeriesLength) => void;
+  setFearlessRule: (rule: FearlessRule) => void;
   toggleClock: () => void;
   tickClock: () => void;
   selectChampionForCurrentStep: (championId: string) => void;
@@ -72,6 +81,8 @@ function snapshotOf(state: DraftSnapshot): DraftSnapshot {
     opponentTeamId: state.opponentTeamId,
     c9Side: state.c9Side,
     currentGameNumber: state.currentGameNumber,
+    seriesLength: state.seriesLength,
+    fearlessRule: state.fearlessRule,
     seriesFinished: state.seriesFinished,
     fearlessLockedChampions: [...state.fearlessLockedChampions],
     completedGames: state.completedGames.map((game) => ({
@@ -84,6 +95,17 @@ function snapshotOf(state: DraftSnapshot): DraftSnapshot {
 }
 
 const HISTORY_LIMIT = 100;
+
+/** The Fearless lock list that applies to a team's next action under the chosen rule. */
+function locksFor(state: DraftSnapshot, team: "c9" | "opp", action?: "BAN" | "PICK"): string[] {
+  return lockedForTeam(
+    state.fearlessRule,
+    state.fearlessLockedChampions,
+    teamLocksFromGames(state.completedGames, state.fearlessLockedChampions),
+    team,
+    action
+  );
+}
 const resilientStorage = {
   getItem: (key: string) => { try { return localStorage.getItem(key); } catch { return null; } },
   setItem: (key: string, value: string) => { try { localStorage.setItem(key, value); } catch { /* Storage is optional. */ } },
@@ -108,6 +130,8 @@ export const useWarRoomStore = create<WarRoomState>()(persist((set, get) => ({
   opponentTeamId: OPPONENT_PRO_TEAMS[0].id, // Team Liquid default
   c9Side: "BLUE",
   currentGameNumber: 1,
+  seriesLength: 5,
+  fearlessRule: "BOTH",
   seriesFinished: false,
   fearlessLockedChampions: [],
   completedGames: [],
@@ -151,6 +175,37 @@ export const useWarRoomStore = create<WarRoomState>()(persist((set, get) => ({
     });
   },
 
+  setSeriesLength: (length) => {
+    const state = get();
+    if (state.seriesLength === length) return;
+    set({
+      ...snapshotOf(state),
+      undoStack: [...state.undoStack, snapshotOf(state)].slice(-HISTORY_LIMIT), redoStack: [],
+      seriesLength: length,
+      currentGameNumber: 1,
+      seriesFinished: false,
+      fearlessLockedChampions: [],
+      completedGames: [],
+      completedActions: [],
+      clockSeconds: 28,
+      lastActionToast: `Series set to Bo${length}. Back to Game 1.`,
+    });
+  },
+
+  setFearlessRule: (rule) => {
+    const state = get();
+    if (state.fearlessRule === rule) return;
+    set({
+      ...snapshotOf(state),
+      undoStack: [...state.undoStack, snapshotOf(state)].slice(-HISTORY_LIMIT), redoStack: [],
+      fearlessRule: rule,
+      lastActionToast:
+        rule === "OWN"
+          ? "Fearless rule: each team is locked out of its own earlier picks only."
+          : "Fearless rule: a champion picked by either team is locked for both.",
+    });
+  },
+
   toggleClock: () =>
     set((s) => ({ clockEnabled: !s.clockEnabled, clockSeconds: 28 })),
 
@@ -175,7 +230,7 @@ export const useWarRoomStore = create<WarRoomState>()(persist((set, get) => ({
 
     const check = isChampionSelectable(
       championId,
-      state.fearlessLockedChampions,
+      locksFor(state, step.side === state.c9Side ? "c9" : "opp", step.action),
       state.completedActions
     );
     if (!check.allowed) {
@@ -228,7 +283,7 @@ export const useWarRoomStore = create<WarRoomState>()(persist((set, get) => ({
       opponentTeam,
       c9Team: CLOUD9_PROFILE,
       opponentSide: step.side,
-      fearlessLockedChampions: state.fearlessLockedChampions,
+      fearlessLockedChampions: locksFor(state, "opp", step.action),
       completedActions: state.completedActions,
     });
 
@@ -277,7 +332,8 @@ export const useWarRoomStore = create<WarRoomState>()(persist((set, get) => ({
       opponentTeam: state.getOpponentTeam(),
       c9Side: state.c9Side,
       currentGameNumber: state.currentGameNumber,
-      fearlessLockedChampions: state.fearlessLockedChampions,
+      fearlessLockedChampions: locksFor(state, "c9", step.action),
+      opponentLockedChampions: locksFor(state, "opp", "PICK"),
       completedActions: state.completedActions,
     });
 
@@ -291,7 +347,7 @@ export const useWarRoomStore = create<WarRoomState>()(persist((set, get) => ({
     const fallback = PRO_CHAMPIONS.find((champion) =>
       isChampionSelectable(
         champion.id,
-        state.fearlessLockedChampions,
+        locksFor(state, "c9", step.action),
         state.completedActions
       ).allowed
     );
@@ -353,7 +409,7 @@ export const useWarRoomStore = create<WarRoomState>()(persist((set, get) => ({
 
     const nextSide: DraftSide = state.c9Side === "BLUE" ? "RED" : "BLUE";
 
-    const isFinalGame = state.currentGameNumber >= 5;
+    const isFinalGame = state.currentGameNumber >= state.seriesLength;
     set({
       ...snapshotOf(state),
       undoStack: [...state.undoStack, snapshotOf(state)].slice(-HISTORY_LIMIT), redoStack: [],
@@ -365,7 +421,7 @@ export const useWarRoomStore = create<WarRoomState>()(persist((set, get) => ({
       completedActions: isFinalGame ? state.completedActions : [],
       clockSeconds: 28,
       lastActionToast: isFinalGame
-        ? `Bo5 complete. ${updatedFearless.length} champions are in the Fearless vault.`
+        ? `Bo${state.seriesLength} complete. ${updatedFearless.length} champions are in the Fearless vault.`
         : `Game ${state.currentGameNumber + 1} started. ${updatedFearless.length} champions are now locked for the rest of the series.`,
     });
   },
@@ -416,6 +472,8 @@ export const useWarRoomStore = create<WarRoomState>()(persist((set, get) => ({
       undoStack: [...state.undoStack, snapshotOf(state)].slice(-HISTORY_LIMIT), redoStack: [],
       opponentTeamId: tlId,
       currentGameNumber: 4,
+      seriesLength: 5,
+      fearlessRule: "BOTH",
       seriesFinished: false,
       c9Side: "RED",
       fearlessLockedChampions: locked30,
@@ -435,6 +493,8 @@ export const useWarRoomStore = create<WarRoomState>()(persist((set, get) => ({
       opponentTeamId: pb.opponentTeamId,
       c9Side: pb.c9Side,
       currentGameNumber: pb.currentGameNumber,
+      seriesLength: pb.seriesLength ?? 5,
+      fearlessRule: pb.fearlessRule ?? "BOTH",
       seriesFinished: false,
       fearlessLockedChampions: pb.fearlessLockedChampions,
       completedGames: pb.completedGames,
@@ -496,6 +556,8 @@ export const useWarRoomStore = create<WarRoomState>()(persist((set, get) => ({
     opponentTeamId: state.opponentTeamId,
     c9Side: state.c9Side,
     currentGameNumber: state.currentGameNumber,
+    seriesLength: state.seriesLength,
+    fearlessRule: state.fearlessRule,
     seriesFinished: state.seriesFinished,
     fearlessLockedChampions: state.fearlessLockedChampions,
     completedGames: state.completedGames,

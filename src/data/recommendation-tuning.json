@@ -1,0 +1,126 @@
+{
+  "generatedAt": "2026-12-19T04:39:39.400Z",
+  "split": {
+    "trainSeries": 109,
+    "testSeries": 47,
+    "trainDecisions": 725,
+    "testDecisions": 395
+  },
+  "default": {
+    "weights": {
+      "signature": 6,
+      "popularity": 0,
+      "denialBase": 10,
+      "denialDrop": 0.4,
+      "synergyPer": 4,
+      "counterPer": 4
+    },
+    "train": {
+      "n": 725,
+      "top1": 0.1103448275862069,
+      "top3": 0.2537931034482759
+    },
+    "test": {
+      "n": 395,
+      "top1": 0.09367088607594937,
+      "top3": 0.25316455696202533
+    }
+  },
+  "best": {
+    "weights": {
+      "signature": 6,
+      "popularity": 0,
+      "synergyPer": 4,
+      "counterPer": 0
+    },
+    "train": {
+      "n": 725,
+      "top1": 0.1103448275862069,
+      "top3": 0.2593103448275862
+    },
+    "test": {
+      "n": 395,
+      "top1": 0.08860759493670886,
+      "top3": 0.2481012658227848
+    }
+  },
+  "mostPlayedBaseline": {
+    "train": {
+      "n": 725,
+      "top1": 0.1103448275862069,
+      "top3": 0.2579310344827586
+    },
+    "test": {
+      "n": 395,
+      "top1": 0.10632911392405063,
+      "top3": 0.2759493670886076
+    }
+  },
+  "top5ByTrain": [
+    {
+      "weights": {
+        "signature": 6,
+        "popularity": 0,
+        "synergyPer": 4,
+        "counterPer": 0
+      },
+      "train": {
+        "n": 725,
+        "top1": 0.1103448275862069,
+        "top3": 0.2593103448275862
+      }
+    },
+    {
+      "weights": {
+        "signature": 6,
+        "popularity": 0,
+        "synergyPer": 2,
+        "counterPer": 2
+      },
+      "train": {
+        "n": 725,
+        "top1": 0.11448275862068966,
+        "top3": 0.25655172413793104
+      }
+    },
+    {
+      "weights": {
+        "signature": 12,
+        "popularity": 0,
+        "synergyPer": 2,
+        "counterPer": 2
+      },
+      "train": {
+        "n": 725,
+        "top1": 0.11310344827586206,
+        "top3": 0.25655172413793104
+      }
+    },
+    {
+      "weights": {
+        "signature": 0,
+        "popularity": 15,
+        "synergyPer": 0,
+        "counterPer": 2
+      },
+      "train": {
+        "n": 725,
+        "top1": 0.1103448275862069,
+        "top3": 0.25655172413793104
+      }
+    },
+    {
+      "weights": {
+        "signature": 6,
+        "popularity": 0,
+        "synergyPer": 0,
+        "counterPer": 2
+      },
+      "train": {
+        "n": 725,
+        "top1": 0.1103448275862069,
+        "top3": 0.25655172413793104
+      }
+    }
+  ]
+}

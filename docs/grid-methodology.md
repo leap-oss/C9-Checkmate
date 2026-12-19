@@ -51,3 +51,14 @@ The metadata supports game outcomes, champion appearances, teams and player IDs.
 ## Hosted replays (derived data)
 
 `public/replays` holds 136 games from the 50 most recent Cloud9 series, one file per game plus `index.json`. Each file keeps the whole match: one position sample every 6 seconds per player (plus the samples just around a death or respawn and any teleport), the draft actions, the kill, objective and tower plate events, and the final score. The original event files are not committed. Rebuild with `npm run dev` (with `STL_DATA_DIR` set) and `npm run replays:bake`. Movement between samples is interpolated, as in the local replay.
+
+## Macro aggregates
+
+`public/replays/macro.json` is built by `npm run replays:bake` from the full recorded games, before they are down-sampled. Games count only if their series started before the profile cutoff, and Game 4 of the case-study series is held out. Per team it holds: games and wins, first blood count and median time, per objective (dragon, voidgrub, rift herald, baron, turret plate, turret) the median time of the first one, in how many games the team took it before the other team, and the average count per game; the average gold lead over the other team at 10, 15 and 20 minutes; and 12x12 heat grids of time spent per role, side and window (0 to 5, 5 to 10, 10 to 15 minutes), each scaled 0 to 99. A heat grid is only kept when the team has at least two games on that side.
+
+Limits: every opponent's numbers come from their games against Cloud9, so the sample is small (2 to 30 games per team) and the comparison with Cloud9 (all its recorded games) is not like for like. Voidgrub kills within 8 seconds are grouped into one event, so their counts are not exact. Heat maps use time spent between position samples (capped at 15 s), so they show where a role stood, not where it was strongest.
+
+## Replay statistics
+
+Each baked game also carries `stats`: team net worth and experience about every 10 seconds, plus final net worth, experience and vision score per player, all read from GRID's series state. The replay page turns that into a lead chart (Cloud9 minus the opponent) and the biggest one-minute gold swings. Kill and objective positions now come from `state.game.position` of the event's target and actor; earlier builds read the wrong field and drew every kill at the map centre. Damage and item purchases are in the raw feed but are not shown, because their meaning was not verified. Ward placements are not in the feed at all (only the vision score), so they cannot be shown.
+

@@ -6,13 +6,14 @@ Built for the Cloud9 x JetBrains "Sky's The Limit" hackathon, League of Legends 
 
 ## What it does
 
-- **Fearless draft board.** The full 20-step tournament pick/ban order across a best-of-five, with champions from earlier games locked. Undo/redo, a draft timer, and manual or simulated opponent turns.
+- **Fearless draft board.** The full 20-step tournament pick/ban order across a Bo1, Bo3 or Bo5, with champions picked in earlier games locked. The lock rule is selectable: a champion picked by either team is locked for both (the default), or each team is locked out of its own earlier picks only. Undo/redo, a draft timer, and manual or simulated opponent turns.
 - **Opponent scouting from GRID data.** For six teams (Cloud9, Team Liquid, FlyQuest, G2, T1, Gen.G): every player's recorded champions with games and wins, Blue/Red side records, most common first-phase bans, usual Blue first picks and which role gets the last pick.
 - **Recommendation with evidence.** On Cloud9's turn the app names one ban or pick and shows why, the recorded games behind it, and what it changes for the opponent.
 - **Pool pressure table.** For each opponent player, the best champion still available in every game of the series, so a coach can see which role runs out first.
 - **Case study.** One click loads a real LCS playoff series (Team Liquid vs Cloud9, 2026-09-27) at Game 4 with Games 1-3 locked, using only data available before Game 4.
 - **Shareable playbooks.** A link restores the whole series state; no account or database needed.
-- **Early-game map scenario.** An illustrative, scripted view of how the drafted lineups might play the first 14 minutes. With the GRID data folder present locally, it can also replay recorded games.
+- **Macro scouting across games.** For each opponent, over every recorded game against Cloud9 before the case-study cutoff: first blood rate, median time of the first dragon, voidgrub, rift herald, turret plate and baron, who took each first, average gold lead at 10, 15 and 20 minutes, and a heat map of where each role spends the first 15 minutes.
+- **Recorded match replay.** Full recorded games (136 of them) on a map with player movement, a filterable kill and objective feed with the real kill locations, a gold and XP lead chart with the biggest one-minute swings, and a final scoreboard. An illustrative, scripted first-14-minutes scenario built from your draft is also available.
 
 ## What is measured and what is not
 
@@ -22,6 +23,7 @@ Built for the Cloud9 x JetBrains "Sky's The Limit" hackathon, League of Legends 
 | Comfort index | Formula over games played and win rate; ranks a player's own champions, not a probability |
 | Pick recommendations | Heuristic scores. Backtested on recorded drafts: about 5x better than chance, about equal to "most-played champion" (see below) |
 | Draft estimate | Heuristic score; not a win probability |
+| Macro scouting tables and heat maps | Counted from recorded games before the cutoff; the held-out Game 4 is excluded |
 | Early-game map scenario | Scripted illustration driven by assumed indexes |
 
 Formulas, thresholds and limitations are in [docs/methodology.md](./docs/methodology.md).
@@ -40,6 +42,8 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+Rebuild the hosted replays and macro aggregates (needs the GRID data folder, with `npm run dev` running in another terminal): `npm run replays:bake`. Re-run the recommender backtest with `npm run backtest:recs`; add `-- --tune` for the weight-tuning experiment.
 
 No API keys or environment variables are needed. See [.env.example](./.env.example) for the optional ones.
 
@@ -86,7 +90,7 @@ Project structure: draft rules and scoring in `src/engine/`, data in `src/data/`
 
 ## JetBrains tools
 
-The December 2026 rebuild (GRID-backed profiles, recommender fixes, backtest, mobile layout, guided tour) was developed with the Claude Code agent routed through the **JetBrains Air CLI** gateway, using the hackathon's Air AI quota. Details and limits, including that no time savings are claimed, are in [docs/ai-agent-benchmark.md](./docs/ai-agent-benchmark.md). Project guidance for agents lives in [.junie/guidelines.md](./.junie/guidelines.md).
+The December 2026 rebuild (GRID-backed profiles, recommender fixes, backtest, mobile layout, guided tour) was developed with the Claude Code agent routed through the **JetBrains Air CLI** gateway, using the hackathon's Air AI quota. Junie was also used for part of the project (UI and tactical-map polish, draft reset behavior). Details and limits, including that no time savings are claimed, are in [docs/ai-agent-benchmark.md](./docs/ai-agent-benchmark.md). Project guidance for agents lives in [.junie/guidelines.md](./.junie/guidelines.md).
 
 ## License and attribution
 

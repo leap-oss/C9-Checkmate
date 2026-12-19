@@ -32,6 +32,8 @@ export interface RecapFeedEvent {
   killerHandle?: string;
   victimChampId?: string;
   victimHandle?: string;
+  /** Objective or structure taken ("Dragon", "Voidgrub", "Turret Plate", ...), when type is OBJECTIVE or TOWER_PLATE. */
+  objective?: string;
   x: number;
   y: number;
   headline: string;

@@ -102,7 +102,7 @@ export interface CompletedDraftAction extends DraftStepSpec {
 }
 
 export interface SeriesGameRecord {
-  gameNumber: number; // 1..5
+  gameNumber: number; // 1..series length
   c9Side: DraftSide;
   bluePicks: string[];
   redPicks: string[];
@@ -165,12 +165,20 @@ export interface MacroChoreographyReport {
   }>;
 }
 
+export type SeriesLength = 1 | 3 | 5;
+/** BOTH: a champion picked by either team in an earlier game is locked for both. OWN: a team is locked out of its own earlier picks only. */
+export type FearlessRule = "BOTH" | "OWN";
+
 export interface SavedFearlessPlaybook {
   slug: string;
   title: string;
   opponentTeamId: string;
   c9Side: DraftSide;
   currentGameNumber: number;
+  /** Missing in links and rows saved before the option existed: read as 5. */
+  seriesLength?: SeriesLength;
+  /** Missing in links and rows saved before the option existed: read as BOTH. */
+  fearlessRule?: FearlessRule;
   fearlessLockedChampions: string[];
   completedGames: SeriesGameRecord[];
   activeDraftActions: CompletedDraftAction[];

@@ -24,7 +24,7 @@ import {
   getUnfilledRolesForSide,
   RIOT_TOURNAMENT_DRAFT_SEQUENCE,
 } from "../src/engine/fearless-rules";
-import { getC9TacticalRecommendations } from "../src/engine/opponent-clone";
+import { DEFAULT_PICK_WEIGHTS, getC9TacticalRecommendations, type PickWeights } from "../src/engine/opponent-clone";
 import type { CompletedDraftAction, DraftSide, ProTeamProfile, Role } from "../src/types/esports";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -69,6 +69,50 @@ async function mapLimit<T>(items: T[], limit: number, worker: (item: T) => Promi
       while (queue.length) await worker(queue.shift() as T);
     })
   );
+}
+
+const TUNE = process.argv.includes("--tune");
+
+interface TuneContext {
+  seriesIndex: number;
+  params: Parameters<typeof getC9TacticalRecommendations>[0];
+  actual: string;
+  baseTop1: boolean;
+  baseTop3: boolean;
+}
+
+function evaluateWeights(contexts: TuneContext[], weights: Partial<PickWeights>) {
+  let top1 = 0, top3 = 0;
+  for (const c of contexts) {
+    const ids = getC9TacticalRecommendations({ ...c.params, weights }).slice(0, 3).map((r) => r.championId);
+    if (ids[0] === c.actual) top1 += 1;
+    if (ids.includes(c.actual)) top3 += 1;
+  }
+  const n = contexts.length;
+  return { n, top1: top1 / n, top3: top3 / n };
+}
+
+// Grid search on the earliest 70% of series, judged on the latest 30%, which the search never sees.
+function tune(contexts: TuneContext[], seriesCount: number) {
+  const cut = Math.floor(seriesCount * 0.7);
+  const train = contexts.filter((c) => c.seriesIndex < cut);
+  const test = contexts.filter((c) => c.seriesIndex >= cut);
+  const grid: Array<Partial<PickWeights>> = [];
+  for (const signature of [0, 6, 12])
+    for (const popularity of [0, 15, 30, 45])
+      for (const synergyPer of [0, 2, 4])
+        for (const counterPer of [0, 2, 4]) grid.push({ signature, popularity, synergyPer, counterPer });
+  const scored = grid.map((w) => ({ weights: w, train: evaluateWeights(train, w) }));
+  scored.sort((a, b) => b.train.top3 - a.train.top3 || b.train.top1 - a.train.top1);
+  const best = scored[0];
+  const baseline = (set: TuneContext[]) => ({ n: set.length, top1: set.filter((c) => c.baseTop1).length / set.length, top3: set.filter((c) => c.baseTop3).length / set.length });
+  return {
+    split: { trainSeries: cut, testSeries: seriesCount - cut, trainDecisions: train.length, testDecisions: test.length },
+    default: { weights: DEFAULT_PICK_WEIGHTS, train: evaluateWeights(train, {}), test: evaluateWeights(test, {}) },
+    best: { weights: best.weights, train: best.train, test: evaluateWeights(test, best.weights) },
+    mostPlayedBaseline: { train: baseline(train), test: baseline(test) },
+    top5ByTrain: scored.slice(0, 5).map((s) => ({ weights: s.weights, train: s.train })),
+  };
 }
 
 async function main() {
@@ -119,6 +163,7 @@ async function main() {
   const perTeam = new Map<string, { rec: Counter; base: Counter }>();
   const skipped = { gamesWithoutDraft: 0, gamesUnknownChampion: 0, gamesLineupMismatch: 0, gamesSideMismatch: 0 };
   let evaluatedGames = 0;
+  const contexts: TuneContext[] = [];
 
   for (const [index, { id: seriesId, games: seriesGames }] of targetSeries.entries()) {
     const draftRecord = drafts.get(seriesId);
@@ -171,6 +216,10 @@ async function main() {
             currentGameNumber: Number(game.game_number), fearlessLockedChampions: locks, completedActions: before,
           });
           const top3 = recs.slice(0, 3).map((r) => r.championId);
+          const recParams = {
+            c9Team: profile, opponentTeam: blankOpponent, c9Side: side,
+            currentGameNumber: Number(game.game_number), fearlessLockedChampions: [...locks], completedActions: before,
+          };
 
           const unavailable = getUnavailableChampionSet(locks, before, "PICK");
           const myPicks = before.filter((a) => a.action === "PICK" && a.side === side).map((a) => a.championId);
@@ -199,6 +248,7 @@ async function main() {
           };
           tally(overall, top3);
           tally(baselineMostPlayed, baseOrder);
+          if (TUNE) contexts.push({ seriesIndex: index, params: recParams, actual, baseTop1: baseOrder[0] === actual, baseTop3: baseOrder.slice(0, 3).includes(actual) });
           overall.expectedTop1 += randTop1; overall.expectedTop3 += randTop3;
 
           const team = perTeam.get(teamId) ?? { rec: newCounter(), base: newCounter() };
@@ -216,6 +266,13 @@ async function main() {
       for (const a of full) if (a.action === "PICK") locks.push(a.championId);
     }
     if ((index + 1) % 20 === 0) console.log(`series ${index + 1}/${targetSeries.length}, decisions so far: ${overall.n}`);
+  }
+
+  if (TUNE) {
+    const result = { generatedAt: new Date().toISOString(), ...tune(contexts, targetSeries.length) };
+    fs.writeFileSync(path.join(projectRoot, "src/data/recommendation-tuning.json"), `${JSON.stringify(result, null, 2)}\n`);
+    console.log(JSON.stringify(result, null, 2));
+    return;
   }
 
   void poolReachableRandom;

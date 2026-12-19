@@ -3,12 +3,15 @@ import { ALL_PRO_TEAMS, CLOUD9_PROFILE } from "@/data/team-profiles";
 import {
   resolveFilledRolesForSide,
   RIOT_TOURNAMENT_DRAFT_SEQUENCE,
+  teamLocksFromGames,
 } from "@/engine/fearless-rules";
 import {
   CompletedDraftAction,
   DraftSide,
+  FearlessRule,
   SavedFearlessPlaybook,
   SeriesGameRecord,
+  SeriesLength,
 } from "@/types/esports";
 
 const MAX_TITLE = 120;
@@ -109,11 +112,14 @@ export function sanitizePlaybook(input: unknown): SavedFearlessPlaybook | null {
   if (
     typeof currentGameNumber !== "number" ||
     !Number.isInteger(currentGameNumber) ||
-    currentGameNumber < 1 ||
-    currentGameNumber > 5
+    currentGameNumber < 1
   ) {
     return null;
   }
+  const seriesLength: SeriesLength =
+    raw.seriesLength === 1 || raw.seriesLength === 3 ? raw.seriesLength : 5;
+  const fearlessRule: FearlessRule = raw.fearlessRule === "OWN" ? "OWN" : "BOTH";
+  if (currentGameNumber > seriesLength) return null;
 
   const rawGames = Array.isArray(raw.completedGames) ? raw.completedGames : [];
   if (rawGames.length !== currentGameNumber - 1) return null;
@@ -136,8 +142,17 @@ export function sanitizePlaybook(input: unknown): SavedFearlessPlaybook | null {
     ),
     RIOT_TOURNAMENT_DRAFT_SEQUENCE.length
   );
-  if (!activeIds || activeIds.some((id) => fearlessLockedChampions.includes(id))) {
-    return null;
+  if (!activeIds) return null;
+  if (fearlessRule === "BOTH") {
+    if (activeIds.some((id) => fearlessLockedChampions.includes(id))) return null;
+  } else {
+    // Under OWN a champion locked for one team may still be picked by the other.
+    const locks = teamLocksFromGames(completedGames, []);
+    const draft = rebuildDraftActions(activeIds, raw.c9Side, opponentTeamId);
+    const blocked = draft.some(
+      (a) => a.action === "PICK" && (a.side === raw.c9Side ? locks.c9 : locks.opp).includes(a.championId)
+    );
+    if (blocked) return null;
   }
 
   const text = (value: unknown, max: number) =>
@@ -156,6 +171,8 @@ export function sanitizePlaybook(input: unknown): SavedFearlessPlaybook | null {
     opponentTeamId,
     c9Side: raw.c9Side,
     currentGameNumber,
+    seriesLength,
+    fearlessRule,
     fearlessLockedChampions,
     completedGames,
     activeDraftActions: rebuildDraftActions(activeIds, raw.c9Side, opponentTeamId),

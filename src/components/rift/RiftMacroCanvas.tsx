@@ -19,6 +19,7 @@ import {
 } from "@/engine/match-recap-sim";
 import { loadBakedReplay, loadBakedSeries } from "@/lib/baked-replay";
 import { ReplaySelector } from "@/components/rift/ReplaySelector";
+import { ReplayStats } from "@/components/rift/ReplayStats";
 import type {
   RealGridGameReplayPayload,
   RealGridSeriesListItem,
@@ -273,8 +274,23 @@ export function RiftMacroCanvas({
   const timeline: MatchRecapTimeline =
     usingRealGrid && realReplay ? realReplay.timeline : simTimeline;
 
+  const [eventFilter, setEventFilter] = useState<"ALL" | "KILLS" | "OBJECTIVES" | "PLATES">("ALL");
+  const visibleEvents = useMemo(
+    () =>
+      timeline.events.filter((e) =>
+        eventFilter === "ALL"
+          ? true
+          : eventFilter === "KILLS"
+          ? e.type === "KILL" || e.type === "FIRST_BLOOD"
+          : eventFilter === "OBJECTIVES"
+          ? e.type === "OBJECTIVE"
+          : e.type === "TOWER_PLATE"
+      ),
+    [timeline.events, eventFilter]
+  );
+
   // Follow only when the active event changes, rather than every animation frame.
-  const activeFeedIndex = timeline.events.reduce(
+  const activeFeedIndex = visibleEvents.reduce(
     (latest, event, index) => event.timeSec <= timeSec ? index : latest, -1
   );
   useEffect(() => {
@@ -290,7 +306,7 @@ export function RiftMacroCanvas({
       top: feed.scrollTop + rowBounds.top - feedBounds.top - (feed.clientHeight - rowBounds.height) / 2,
       behavior: reducedMotion ? "instant" : "smooth",
     });
-  }, [activeFeedIndex, playing, timeline]);
+  }, [activeFeedIndex, playing, timeline, visibleEvents]);
 
   // Smooth 60fps requestAnimationFrame continuous fast-forward game loop
   useEffect(() => {
@@ -1017,21 +1033,44 @@ export function RiftMacroCanvas({
             <div className="px-3.5 py-2.5 bg-surface-2 border-b border-line flex items-center justify-between">
               <span className="text-sm font-bold">
                 {usingRealGrid
-                  ? `Recorded GRID event feed (${timeline.events.length} kills & objectives)`
+                  ? `Recorded GRID event feed (${visibleEvents.length} of ${timeline.events.length} events)`
                   : "Illustrative event feed"}
               </span>
               <span className="text-xs text-muted">
                 Click any timestamp to jump
               </span>
             </div>
+            <div role="group" aria-label="Filter events" className="px-3.5 py-2 border-b border-line flex flex-wrap gap-1.5 text-xs">
+              {(
+                [
+                  ["ALL", "All"],
+                  ["KILLS", "Kills"],
+                  ["OBJECTIVES", "Objectives"],
+                  ["PLATES", "Turrets and plates"],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={eventFilter === value}
+                  onClick={() => setEventFilter(value)}
+                  className={`px-2.5 py-1 rounded border font-semibold cursor-pointer ${
+                    eventFilter === value ? "bg-c9 text-draft border-c9" : "border-line bg-surface text-muted hover:text-ink"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
             <ul ref={eventFeedRef} className="divide-y divide-line max-h-[270px] overflow-y-auto">
-              {timeline.events.length === 0 ? (
+              {visibleEvents.length === 0 ? (
                 <li className="px-3.5 py-4 text-xs text-muted">
-                  No major kills or epic monster slays recorded within this time
-                  window.
+                  {timeline.events.length === 0
+                    ? "No major kills or epic monster slays recorded within this time window."
+                    : "No events of this kind in this game. Choose another filter."}
                 </li>
               ) : (
-                timeline.events.map((ev) => {
+                visibleEvents.map((ev) => {
                   const occurred = timeSec >= ev.timeSec;
                   const isCurrent =
                     timeSec >= ev.timeSec && timeSec < ev.timeSec + 22;
@@ -1084,6 +1123,23 @@ export function RiftMacroCanvas({
               )}
             </ul>
           </div>
+
+          {usingRealGrid && realReplay && realReplay.stats && realReplay.stats.length > 1 && (
+            <ReplayStats
+              stats={realReplay.stats}
+              players={realReplay.players}
+              durationSec={timeline.durationSec}
+              timeSec={timeSec}
+              c9TeamId={c9Team.id}
+              c9IsBlue={realReplay.redTeam.id === c9Team.id ? false : true}
+              c9Tag={leftScoreTag}
+              oppTag={rightScoreTag}
+              onSeek={(sec) => {
+                setPlaying(false);
+                setTimeSec(Math.max(0, Math.min(timeline.durationSec, sec)));
+              }}
+            />
+          )}
 
           {/* Objective Heuristic Bars */}
           <div className="border border-line rounded-md overflow-hidden">
