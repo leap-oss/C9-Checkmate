@@ -165,7 +165,7 @@ export function computeOpponentCloneDecision(params: {
 
       if (stat) {
         reasons.push(
-          `${player.handle} ${stat.wins}-${stat.games - stat.wins} in ${stat.games} recorded games`
+          `${player.handle} ${stat.wins}-${stat.games - stat.wins} in ${stat.games} recorded ${stat.games === 1 ? "game" : "games"}`
         );
       } else {
         reasons.push(
@@ -332,7 +332,7 @@ export function getC9TacticalRecommendations(params: {
           role,
           score: Math.round(score),
           headline: `Ban ${oppPlayer.handle}'s ${meta.name}`,
-          rationale: `${oppPlayer.handle} is ${stat.wins}-${stat.games - stat.wins} on ${meta.name} in ${stat.games} recorded games.`,
+          rationale: `${oppPlayer.handle} is ${stat.wins}-${stat.games - stat.wins} on ${meta.name} in ${stat.games} recorded ${stat.games === 1 ? "game" : "games"}.`,
           tags,
         });
       }
@@ -379,7 +379,7 @@ export function getC9TacticalRecommendations(params: {
 
     if (stat) {
       notes.push(
-        `${c9Player.handle} is ${stat.wins}-${stat.games - stat.wins} on ${meta.name} in ${stat.games} recorded games`
+        `${c9Player.handle} is ${stat.wins}-${stat.games - stat.wins} on ${meta.name} in ${stat.games} recorded ${stat.games === 1 ? "game" : "games"}`
       );
       if (stat.isSignature) {
         score += w.signature;

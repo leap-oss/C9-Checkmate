@@ -428,7 +428,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
     const name = meta?.name ?? topRec.championId;
     const recordOf = (stat?: { games: number; wins: number; winRate: number }) =>
       stat
-        ? `${stat.wins}-${stat.games - stat.wins} in ${stat.games} recorded games (${stat.winRate}%)`
+        ? `${stat.wins}-${stat.games - stat.wins} in ${stat.games} recorded ${stat.games === 1 ? "game" : "games"} (${stat.winRate}%)`
         : "No recorded games on this champion";
     if (currentStep.action === "BAN") {
       const rep = starvationReports.find((r) => r.role === topRec.role);
@@ -809,7 +809,7 @@ export function WarRoomDashboard({ initialPlaybook }: WarRoomDashboardProps) {
           </div>
 
           <div
-            className="hidden xl:flex text-xs text-muted items-center gap-1.5"
+            className="hidden 2xl:flex text-xs text-muted items-center gap-1.5"
             aria-live="polite"
           >
             {gridStatus === "ready" &&
